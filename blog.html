@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google AdSense -->
+   // <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ7K71TX9N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-SQ7K71TX9N');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read our latest blogs on JSON, XML, CSV formatting, and more. Stay updated with tips and tricks for data formatting.">
+    <meta name="keywords" content="JSON blog, XML blog, CSV blog, data formatting tips">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Blog - Online Formatting Tools">
+    <meta property="og:description" content="Read our latest blogs on JSON, XML, CSV formatting, and more. Stay updated with tips and tricks for data formatting.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/blog.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-adsense-account" content="ca-pub-5011292240027163">
+    <meta name="google-site-verification" content="f47bb98d5514e418" />
+
+    <title>Blog - Online Formatting Tools</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Enhanced General Styles */
+        :root {
+            --primary-color: #2575fc;
+            --secondary-color: #6a11cb;
+            --background-color: #f0f2f5;
+            --text-color: #333;
+            --header-text-color: #4a90e2; /* Specific text color for header */
+            --header-bg: #ffffff; /* White background for header */
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #1e1e1e;
+            --text-color: #f8f9fa;
+            --header-bg: #ffffff; /* Keep white background in dark mode */
+            --card-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        /* Smaller Header with White Background and #4a90e2 Text */
+        header {
+            background: var(--header-bg);
+            color: var(--header-text-color);
+            padding: 10px 0;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px; /* Moves text inwards */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--header-text-color);
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: var(--header-text-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: var(--header-text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .blog-link {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .blog-link:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--header-text-color);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* Smaller Main Content */
+        main {
+            padding: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .ad-unit {
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 15px;
+        }
+
+        .blog-post {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 15px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .blog-post:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .blog-post h2 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .blog-post p {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blog-post a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .blog-post a:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .header-left, .header-right {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .header-right {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .blog-post {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            .logo i {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+
+            .blog-post h2 {
+                font-size: 1.1rem;
+            }
+
+            .blog-post p {
+                font-size: 0.8rem;
+            }
+
+            .blog-post a {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-animation {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-animation"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-code"></i>
+                    <h1>Online Formatting Tools</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <nav>
+                    <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="/blog.html" class="blog-link"><i class="fas fa-blog"></i> Blog</a>
+                </nav>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="ad-unit">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-5011292240027163"
+                data-ad-slot="1234567890"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <div class="blog-post">
+            <h2>What is JSON Data and how to use it?</h2>
+            <p>Learn how to format JSON data for better readability and debugging. This guide covers best practices and tools for JSON formatting.</p>
+            <a href="/Blogs/jsonblog.html"><i class="fas fa-arrow-right"></i> Read More</a>
+        </div>
+
+        <div class="blog-post">
+            <h2>Code Formatting in Collaborative Development</h2>
+            <p>Code formatting is more than just making your code look pretty. It’s about improving readability, maintainability, and collaboration within your team.</p>
+            <a href="/Blogs/codeformat.html"><i class="fas fa-arrow-right"></i> Read More</a>
+        </div>
+
+        <div class="blog-post">
+            <h2>Top 5 Tools for Data Formatting</h2>
+            <p>Discover the best tools for formatting JSON, XML, CSV, and more. These tools will save you time and ensure your data is clean and structured.</p>
+            <a href="/Blogs/toptools.html"><i class="fas fa-arrow-right"></i> Read More</a>
+        </div>
+
+        <div class="blog-post">
+            <h2>Understanding XML</h2>
+            <p>Learn how to format XML data for better readability and debugging. This guide covers best practices and tools for XML formatting.</p>
+            <a href="/Blogs/xmlblog.html"><i class="fas fa-arrow-right"></i> Read More</a>
+        </div>
+
+        <div class="ad-unit">
+            <ins class="adsbygoogle"
+                style="display:block"
+                data-ad-client="ca-pub-5011292240027163"
+                data-ad-slot="0987654321"
+                data-ad-format="auto"
+                data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </main>
+
+    <script>
+        // Remove loading animation after page load
+        window.addEventListener('load', function() {
+            document.querySelector('.loading-animation').style.display = 'none';
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

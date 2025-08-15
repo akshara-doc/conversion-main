@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JSON Comparator tool. Compare two JSON documents and find differences with our easy-to-use tool. Features include side-by-side comparison, detailed difference highlighting, and copy functionality.">
+    <meta name="keywords" content="JSON comparator, JSON diff, JSON comparison tool, JSON difference finder, online JSON tool, JSON parser, JSON syntax checker, JSON compare online, free JSON tools">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online JSON Comparator Tool | JSON Diff Tool">
+    <meta property="og:description" content="Compare two JSON documents and find differences instantly with our free online JSON comparator tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/json-comparator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online JSON Comparator Tool">
+    <meta name="twitter:description" content="Compare two JSON documents and find differences instantly with our free online JSON comparator tool.">
+    
+    <title>Free Online JSON Comparator Tool | Best JSON Diff Tool</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JSON Comparator",
+      "description": "Free online tool to compare and find differences between two JSON documents",
+      "url": "https://onlineformattertool.store/json-comparator.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #f43f5e;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+            --background-color: #f9fafb;
+            --text-color: #374151;
+            --header-bg: #ffffff;
+            --header-text: #1f2937;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa;
+            --secondary-color: #34d399;
+            --accent-color: #fb7185;
+            --success-color: #34d399;
+            --error-color: #f87171;
+            --background-color: #1f2937;
+            --text-color: #e5e7eb;
+            --header-bg: #111827;
+            --header-text: #e5e7eb;
+            --border-color: #4b5563;
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Hover Effects */
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* JSON Formatting */
+        .json-key {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .json-string { color: #22c55e; }
+        .json-number { color: #f59e0b; }
+        .json-boolean { color: #6366f1; }
+        .json-null { color: #ef4444; }
+
+        /* Error and Success */
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        /* Textarea and Output */
+        textarea, .json-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .json-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        /* JSON Comparison Specific Styles */
+        #json-comparator-tool {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            #json-comparator-tool {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .tool-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .section-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            min-height: 400px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.5rem;
+            background-color: var(--header-bg);
+            color: var(--text-color);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            resize: none;
+            white-space: pre;
+            overflow-x: auto;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        [data-theme="dark"] textarea {
+            background-color: #2d3748;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 1rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .compare-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .compare-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .diff-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .diff-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .clear-btn {
+            background-color: var(--error-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .clear-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .result-message {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem auto;
+            max-width: 1200px;
+            width: calc(100% - 2rem);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .identical {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        .different {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid var(--error-color);
+            color: var(--error-color);
+        }
+
+        .diff-results {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .diff-section {
+            background-color: var(--header-bg);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-title {
+            color: var(--primary-color);
+            margin: 0 0 1rem 0;
+            font-size: 1.125rem;
+        }
+
+        .diff-content {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .diff-item {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .diff-added {
+            background-color: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        .diff-removed {
+            background-color: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid var(--error-color);
+        }
+
+        .diff-changed {
+            background-color: rgba(253, 230, 138, 0.2);
+            border-left: 3px solid #f59e0b;
+        }
+
+        .diff-path {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .diff-value {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="json-comparator-tool" class="fade-in">
+                    <div class="tool-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-file-code" style="color: var(--primary-color);"></i> JSON 1</h2>
+                            <div class="header-buttons">
+                                <button class="clear-btn" id="clear-json1-btn">
+                                    <i class="fas fa-trash-alt"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="json1" placeholder="Enter first JSON here..."></textarea>
+                    </div>
+
+                    <div class="tool-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-file-code" style="color: var(--primary-color);"></i> JSON 2</h2>
+                            <div class="header-buttons">
+                                <button class="clear-btn" id="clear-json2-btn">
+                                    <i class="fas fa-trash-alt"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="json2" placeholder="Enter second JSON here..."></textarea>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <button class="compare-btn" id="compare-btn">
+                        <i class="fas fa-exchange-alt"></i> Compare JSON
+                    </button>
+                    <button class="diff-btn" id="find-differences-btn">
+                        <i class="fas fa-search"></i> Find Differences
+                    </button>
+                </div>
+
+                <div id="result" class="result-message hidden">
+                    <!-- Comparison result will appear here -->
+                </div>
+
+                <div id="diff-results" class="diff-results hidden">
+                    <div class="diff-section">
+                        <h3 class="diff-title">Comparison Results</h3>
+                        <div id="diff-content" class="diff-content"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            themeToggle.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                const newTheme = isDark ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            });
+
+            // JSON comparison functionality
+            const json1 = document.getElementById('json1');
+            const json2 = document.getElementById('json2');
+            const compareBtn = document.getElementById('compare-btn');
+            const findDiffBtn = document.getElementById('find-differences-btn');
+            const clearJson1Btn = document.getElementById('clear-json1-btn');
+            const clearJson2Btn = document.getElementById('clear-json2-btn');
+            const resultDiv = document.getElementById('result');
+            const diffResultsDiv = document.getElementById('diff-results');
+            const diffContentDiv = document.getElementById('diff-content');
+
+            function compareJSON() {
+                try {
+                    const json1Value = JSON.parse(json1.value || '{}');
+                    const json2Value = JSON.parse(json2.value || '{}');
+                    
+                    resultDiv.classList.remove('hidden', 'identical', 'different');
+                    diffResultsDiv.classList.add('hidden');
+                    
+                    if (JSON.stringify(json1Value) === JSON.stringify(json2Value)) {
+                        resultDiv.innerHTML = '<i class="fas fa-check-circle"></i> The JSON documents are identical';
+                        resultDiv.classList.add('identical');
+                    } else {
+                        resultDiv.innerHTML = '<i class="fas fa-times-circle"></i> The JSON documents are different';
+                        resultDiv.classList.add('different');
+                    }
+                } catch (e) {
+                    resultDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error: ${e.message}`;
+                    resultDiv.classList.remove('identical', 'different');
+                    resultDiv.classList.add('hidden');
+                    diffResultsDiv.classList.add('hidden');
+                }
+            }
+
+            function findDifferences() {
+                try {
+                    const json1Value = JSON.parse(json1.value || '{}');
+                    const json2Value = JSON.parse(json2.value || '{}');
+                    
+                    resultDiv.classList.add('hidden');
+                    diffResultsDiv.classList.remove('hidden');
+                    diffContentDiv.innerHTML = '';
+                    
+                    if (JSON.stringify(json1Value) === JSON.stringify(json2Value)) {
+                        diffContentDiv.innerHTML = '<div class="diff-item identical">No differences found - JSON documents are identical</div>';
+                        return;
+                    }
+                    
+                    const differences = compareObjects(json1Value, json2Value);
+                    displayDifferences(differences);
+                } catch (e) {
+                    diffContentDiv.innerHTML = `<div class="diff-item error"><i class="fas fa-exclamation-circle"></i> Error parsing JSON: ${e.message}</div>`;
+                }
+            }
+
+            function compareObjects(obj1, obj2, path = '') {
+                const differences = [];
+                
+                // Get all unique keys from both objects
+                const allKeys = new Set([
+                    ...Object.keys(obj1),
+                    ...Object.keys(obj2)
+                ]);
+                
+                for (const key of allKeys) {
+                    const currentPath = path ? `${path}.${key}` : key;
+                    
+                    // Key exists in obj1 but not in obj2
+                    if (obj1.hasOwnProperty(key) && !obj2.hasOwnProperty(key)) {
+                        differences.push({
+                            type: 'removed',
+                            path: currentPath,
+                            value: obj1[key]
+                        });
+                    }
+                    // Key exists in obj2 but not in obj1
+                    else if (!obj1.hasOwnProperty(key) && obj2.hasOwnProperty(key)) {
+                        differences.push({
+                            type: 'added',
+                            path: currentPath,
+                            value: obj2[key]
+                        });
+                    }
+                    // Key exists in both objects
+                    else {
+                        const val1 = obj1[key];
+                        const val2 = obj2[key];
+                        
+                        // Both values are objects - recurse
+                        if (typeof val1 === 'object' && val1 !== null && 
+                            typeof val2 === 'object' && val2 !== null) {
+                            const nestedDifferences = compareObjects(val1, val2, currentPath);
+                            differences.push(...nestedDifferences);
+                        }
+                        // Values are different
+                        else if (val1 !== val2) {
+                            differences.push({
+                                type: 'changed',
+                                path: currentPath,
+                                oldValue: val1,
+                                newValue: val2
+                            });
+                        }
+                    }
+                }
+                
+                return differences;
+            }
+
+            function displayDifferences(differences) {
+                if (differences.length === 0) {
+                    diffContentDiv.innerHTML = '<div class="diff-item identical">No differences found</div>';
+                    return;
+                }
+                
+                differences.forEach(diff => {
+                    const diffItem = document.createElement('div');
+                    let content = '';
+                    
+                    diffItem.className = `diff-item diff-${diff.type}`;
+                    
+                    switch(diff.type) {
+                        case 'added':
+                            content = `
+                                <div class="diff-path"><i class="fas fa-plus-circle"></i> ${diff.path}</div>
+                                <div class="diff-value">${formatValue(diff.value)}</div>
+                            `;
+                            break;
+                        case 'removed':
+                            content = `
+                                <div class="diff-path"><i class="fas fa-minus-circle"></i> ${diff.path}</div>
+                                <div class="diff-value">${formatValue(diff.value)}</div>
+                            `;
+                            break;
+                        case 'changed':
+                            content = `
+                                <div class="diff-path"><i class="fas fa-exchange-alt"></i> ${diff.path}</div>
+                                <div class="diff-value">Changed from ${formatValue(diff.oldValue)} to ${formatValue(diff.newValue)}</div>
+                            `;
+                            break;
+                    }
+                    
+                    diffItem.innerHTML = content;
+                    diffContentDiv.appendChild(diffItem);
+                });
+            }
+
+            function formatValue(value) {
+                if (value === null) {
+                    return '<span class="json-null">null</span>';
+                }
+                
+                switch(typeof value) {
+                    case 'string':
+                        return `<span class="json-string">"${escapeHtml(value)}"</span>`;
+                    case 'number':
+                        return `<span class="json-number">${value}</span>`;
+                    case 'boolean':
+                        return `<span class="json-boolean">${value}</span>`;
+                    case 'object':
+                        return `<span class="json-value">${JSON.stringify(value)}</span>`;
+                    default:
+                        return value;
+                }
+            }
+
+            function escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            // Event listeners
+            compareBtn.addEventListener('click', compareJSON);
+            findDiffBtn.addEventListener('click', findDifferences);
+            clearJson1Btn.addEventListener('click', () => {
+                json1.value = '';
+                resultDiv.classList.add('hidden');
+                diffResultsDiv.classList.add('hidden');
+            });
+            clearJson2Btn.addEventListener('click', () => {
+                json2.value = '';
+                resultDiv.classList.add('hidden');
+                diffResultsDiv.classList.add('hidden');
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>

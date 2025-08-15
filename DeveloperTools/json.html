@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JSON Validator and Formatter tool. Instantly format, validate, and beautify your JSON data with our easy-to-use tool. Features include syntax highlighting, error detection, and copy functionality.">
+    <meta name="keywords" content="JSON validator, JSON formatter, JSON beautifier, JSON tool, online JSON tool, JSON parser, JSON syntax checker, JSON pretty print, JSON editor online, free JSON tools">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online JSON Validator & Formatter Tool | JSON Tools">
+    <meta property="og:description" content="Format, validate and beautify your JSON data instantly with our free online JSON formatter tool. Features include syntax highlighting and error detection.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/json.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online JSON Validator & Formatter Tool">
+    <meta name="twitter:description" content="Format, validate and beautify your JSON data instantly with our free online JSON formatter tool.">
+    
+    <title>Free Online JSON Validator & Formatter Tool | Best JSON Formatter</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JSON Formatter & Validator",
+      "description": "Free online tool to format and validate JSON data",
+      "url": "https://onlineformattertool.store/json.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163"
+     crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Vibrant blue */
+            --secondary-color: #10b981; /* Green accent */
+            --accent-color: #f43f5e; /* Soft red */
+            --success-color: #22c55e; /* Success green */
+            --background-color: #f9fafb; /* Light neutral */
+            --text-color: #374151; /* Dark gray */
+            --header-bg: #ffffff; /* White */
+            --header-text: #1f2937; /* Darker gray */
+            --border-color: #e5e7eb; /* Light gray */
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa; /* Lighter blue */
+            --secondary-color: #34d399; /* Lighter green */
+            --accent-color: #fb7185; /* Lighter red */
+            --success-color: #34d399; /* Lighter green */
+            --background-color: #1f2937; /* Dark gray */
+            --text-color: #e5e7eb; /* Light gray */
+            --header-bg: #111827; /* Darker gray */
+            --header-text: #e5e7eb; /* Light gray */
+            --border-color: #4b5563; /* Darker gray */
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Full-page layout */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Hover Effects */
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* JSON Formatting */
+        .json-node {
+            margin-left: 20px;
+            padding: 0;
+            list-style: none;
+            border-left: 1px dashed rgba(74, 144, 226, 0.2);
+        }
+
+        .json-key {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .json-value {
+            color: var(--secondary-color);
+        }
+
+        .json-string { color: #22c55e; }
+        .json-number { color: #f59e0b; }
+        .json-boolean { color: #6366f1; }
+        .json-null { color: #ef4444; }
+
+        .json-toggle {
+            cursor: pointer;
+            color: var(--primary-color);
+            margin-right: 6px;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .json-toggle::before {
+            content: "▶";
+            font-size: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .json-toggle.expanded::before {
+            transform: rotate(90deg);
+        }
+
+        /* Error and Success */
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        /* Textarea and Output */
+        textarea, .json-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .json-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        /* Stretch input/output to fill available space */
+        #json-tool {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .tool-section {
+            flex: 1;
+        }
+
+        #json-input, #json-output {
+            height: 100% !important;
+            min-height: 600px;
+        }
+
+        /* Full-screen output styling */
+        #json-output.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            height: 100vh !important;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            margin: 0;
+            background: var(--background-color);
+        }
+
+        /* Hide other elements when fullscreen */
+        .fullscreen-hidden {
+            display: none;
+        }
+
+        /* Header buttons styling */
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Fullscreen buttons styling */
+        #json-output.fullscreen .fullscreen-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (min-width: 1024px) {
+            #json-tool {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="json-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-file-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Input JSON</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="validate-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-check-circle"></i> Validate</button>
+                                <button id="format-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-magic"></i> Format</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="json-input" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20 resize-none" placeholder="Paste your JSON here..."></textarea>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Formatted Output</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="expand-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="collapse-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand"></i> Fullscreen</button>
+                                <button id="copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div id="json-output" class="relative w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto json-output">
+                            <div class="fullscreen-buttons hidden">
+                                <button id="fullscreen-expand-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="fullscreen-collapse-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-toggle-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress"></i> Exit Fullscreen</button>
+                                <button id="fullscreen-copy-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <div id="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const jsonInput = document.getElementById('json-input');
+            const validateBtn = document.getElementById('validate-btn');
+            const formatBtn = document.getElementById('format-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const expandAllBtn = document.getElementById('expand-all-btn');
+            const collapseAllBtn = document.getElementById('collapse-all-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const outputContent = document.getElementById('output-content');
+            const jsonOutput = document.getElementById('json-output');
+            const header = document.querySelector('header');
+            const inputSection = document.querySelector('#json-tool > div:first-child');
+            const footer = document.querySelector('footer');
+            const fullscreenButtons = document.querySelector('.fullscreen-buttons');
+            const fullscreenExpandBtn = document.getElementById('fullscreen-expand-btn');
+            const fullscreenCollapseBtn = document.getElementById('fullscreen-collapse-btn');
+            const fullscreenToggleBtn = document.getElementById('fullscreen-toggle-btn');
+            const fullscreenCopyBtn = document.getElementById('fullscreen-copy-btn');
+
+            let formattedJSON = ''; // Store formatted JSON for copying
+            let isFullscreen = false;
+
+            // Function to recursively expand or collapse all child nodes
+            function toggleAllChildren(element, expand) {
+                const childUl = element.querySelector('ul');
+                if (childUl) {
+                    childUl.style.display = expand ? 'block' : 'none';
+                    const childToggles = childUl.querySelectorAll('.json-toggle');
+                    childToggles.forEach(toggle => {
+                        toggle.classList.toggle('expanded', expand);
+                        toggleAllChildren(toggle.parentElement, expand);
+                    });
+                }
+            }
+
+            // Function to render JSON with individual toggles
+            function renderJSON(data, parentElement) {
+                if (typeof data === 'object' && data !== null) {
+                    const ul = document.createElement('ul');
+                    ul.classList.add('json-node');
+                    for (const key in data) {
+                        const li = document.createElement('li');
+                        const toggle = document.createElement('span');
+                        toggle.classList.add('json-toggle');
+                        toggle.addEventListener('click', function () {
+                            toggle.classList.toggle('expanded');
+                            toggleAllChildren(li, toggle.classList.contains('expanded'));
+                        });
+                        li.appendChild(toggle);
+                        const keySpan = document.createElement('span');
+                        keySpan.classList.add('json-key');
+                        keySpan.textContent = key + ': ';
+                        li.appendChild(keySpan);
+                        if (typeof data[key] === 'object' && data[key] !== null) {
+                            const childUl = document.createElement('ul');
+                            childUl.classList.add('json-node');
+                            childUl.style.display = 'none'; // Initially collapsed
+                            li.appendChild(childUl);
+                            renderJSON(data[key], childUl);
+                        } else {
+                            const valueSpan = document.createElement('span');
+                            valueSpan.classList.add('json-value');
+                            if (typeof data[key] === 'string') {
+                                valueSpan.classList.add('json-string');
+                            } else if (typeof data[key] === 'number') {
+                                valueSpan.classList.add('json-number');
+                            } else if (typeof data[key] === 'boolean') {
+                                valueSpan.classList.add('json-boolean');
+                            } else if (data[key] === null) {
+                                valueSpan.classList.add('json-null');
+                            }
+                            valueSpan.textContent = JSON.stringify(data[key]);
+                            li.appendChild(valueSpan);
+                        }
+                        ul.appendChild(li);
+                    }
+                    parentElement.appendChild(ul);
+                }
+            }
+
+            // Function to validate JSON
+            function validateJSON() {
+                try {
+                    JSON.parse(jsonInput.value);
+                    outputContent.innerHTML = '<div class="success">Valid JSON</div>';
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Invalid JSON: ${e.message}</div>`;
+                }
+            }
+
+            // Function to format JSON
+            function formatJSON() {
+                try {
+                    const parsedJSON = JSON.parse(jsonInput.value);
+                    formattedJSON = JSON.stringify(parsedJSON, null, 4); // Store formatted JSON
+                    outputContent.innerHTML = '';
+                    renderJSON(parsedJSON, outputContent);
+                    expandAllBtn.classList.remove('disabled');
+                    collapseAllBtn.classList.remove('disabled');
+                    fullscreenBtn.classList.remove('disabled');
+                    copyBtn.classList.remove('disabled');
+                    fullscreenExpandBtn.classList.remove('disabled');
+                    fullscreenCollapseBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Invalid JSON: ${e.message}</div>`;
+                }
+            }
+
+            // Function to clear input and output
+            function clear() {
+                jsonInput.value = '';
+                outputContent.innerHTML = '';
+                expandAllBtn.classList.add('disabled');
+                collapseAllBtn.classList.add('disabled');
+                fullscreenBtn.classList.add('disabled');
+                copyBtn.classList.add('disabled');
+                fullscreenExpandBtn.classList.add('disabled');
+                fullscreenCollapseBtn.classList.add('disabled');
+                fullscreenCopyBtn.classList.add('disabled');
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+            }
+
+            // Function to expand all nodes
+            function expandAll() {
+                const toggles = document.querySelectorAll('.json-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.add('expanded');
+                    toggleAllChildren(toggle.parentElement, true);
+                });
+            }
+
+            // Function to collapse all nodes
+            function collapseAll() {
+                const toggles = document.querySelectorAll('.json-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.remove('expanded');
+                    toggleAllChildren(toggle.parentElement, false);
+                });
+            }
+
+            // Function to toggle fullscreen mode
+            function toggleFullscreen() {
+                isFullscreen = !isFullscreen;
+                jsonOutput.classList.toggle('fullscreen', isFullscreen);
+                header.classList.toggle('fullscreen-hidden', isFullscreen);
+                inputSection.classList.toggle('fullscreen-hidden', isFullscreen);
+                footer.classList.toggle('fullscreen-hidden', isFullscreen);
+                fullscreenButtons.classList.toggle('hidden', !isFullscreen);
+                fullscreenBtn.classList.toggle('disabled', isFullscreen);
+                expandAllBtn.classList.toggle('disabled', isFullscreen);
+                collapseAllBtn.classList.toggle('disabled', isFullscreen);
+                copyBtn.classList.toggle('disabled', isFullscreen);
+            }
+
+            // Function to copy formatted JSON to clipboard
+            function copyJSON() {
+                navigator.clipboard.writeText(formattedJSON).then(() => {
+                    alert('Formatted JSON copied to clipboard!');
+                }).catch(() => {
+                    alert('Failed to copy JSON to clipboard.');
+                });
+            }
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Keyboard Navigation
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        element.click();
+                    }
+                });
+            });
+
+            // Event listeners
+            validateBtn.addEventListener('click', validateJSON);
+            formatBtn.addEventListener('click', formatJSON);
+            clearBtn.addEventListener('click', clear);
+            expandAllBtn.addEventListener('click', expandAll);
+            collapseAllBtn.addEventListener('click', collapseAll);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            copyBtn.addEventListener('click', copyJSON);
+            fullscreenExpandBtn.addEventListener('click', expandAll);
+            fullscreenCollapseBtn.addEventListener('click', collapseAll);
+            fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+            fullscreenCopyBtn.addEventListener('click', copyJSON);
+        });
+    </script>
+</body>
+</html>

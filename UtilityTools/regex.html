@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Free online Regex Tester tool with real-time match highlighting and error checking using JavaScript syntax.">
+  <meta name="keywords" content="regex tester, regular expression tester, online regex checker, javascript regex, test regex, regex validator">
+  <meta name="author" content="Online Formatting Tools">
+  <meta name="robots" content="index, follow">
+
+  <title>Free Online Regex Tester | Best Regex Validator Tool</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --primary-color:#3b82f6; --secondary-color:#10b981; --accent-color:#f43f5e;
+      --success-color:#22c55e; --background-color:#f9fafb; --text-color:#374151;
+      --header-bg:#fff; --header-text:#1f2937; --border-color:#e5e7eb;
+    }
+    [data-theme="dark"] {
+      --primary-color:#60a5fa; --secondary-color:#34d399; --accent-color:#fb7185;
+      --success-color:#34d399; --background-color:#1f2937; --text-color:#e5e7eb;
+      --header-bg:#111827; --header-text:#e5e7eb; --border-color:#4b5563;
+    }
+    .error { color: var(--accent-color); background: rgba(244,63,94,0.1); border-left: 3px solid var(--accent-color); padding: .5rem; border-radius: .375rem; }
+    .no-match { opacity:.8; font-style: italic; margin-top:.5rem;}
+    #regex-output mark { background:#fef9c3; color:#713f12; padding:0 .2em; border-radius:3px;}
+    [data-theme="dark"] #regex-output mark { background:#facc15; color:#422006; }
+  </style>
+</head>
+<body class="bg-[var(--background-color)] text-[var(--text-color)]">
+  <div class="page-container flex flex-col min-h-screen">
+    <div class="content-wrapper flex flex-col flex-1">
+      <!-- Header -->
+      <header class="bg-[var(--header-bg)] shadow p-4 sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+          <a href="/" class="flex items-center gap-2">
+            <i class="fas fa-code text-[var(--primary-color)] text-3xl"></i>
+            <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+          </a>
+          <nav class="flex items-center gap-4">
+            <a href="/" class="px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10">Home</a>
+            <button id="theme-toggle" class="text-xl text-[var(--header-text)]"><i class="fas fa-moon"></i></button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="flex-1 w-full">
+        <div id="regex-tool" class="fade-in flex flex-col lg:flex-row gap-4 p-4 max-w-6xl mx-auto">
+          <!-- Left section -->
+          <div class="tool-section flex flex-col gap-4 flex-1">
+            <div>
+              <div class="flex justify-between items-center text-xl font-semibold">
+                <span><i class="fas fa-terminal text-[var(--primary-color)]"></i> Regex Pattern</span>
+                <div class="flex gap-2">
+                  <button id="example-btn" class="bg-[var(--secondary-color)] text-white px-3 py-1 rounded text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-lightbulb"></i> Example</button>
+                  <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                </div>
+              </div>
+              <input type="text" id="regex-input" placeholder="Enter pattern (no slashes)" class="w-full p-2 border-2 border-[var(--border-color)] rounded focus:border-[var(--primary-color)]">
+              <div class="flex flex-wrap gap-2 mt-2 text-sm">
+                <label><input type="checkbox" value="g" checked> g (global)</label>
+                <label><input type="checkbox" value="i"> i (ignore case)</label>
+                <label><input type="checkbox" value="m"> m (multiline)</label>
+                <label><input type="checkbox" value="s"> s (dotall)</label>
+                <label><input type="checkbox" value="u"> u (unicode)</label>
+                <label><input type="checkbox" value="y"> y (sticky)</label>
+              </div>
+            </div>
+            <div>
+              <h2 class="font-semibold text-lg flex items-center gap-2"><i class="fas fa-file-alt text-[var(--primary-color)]"></i> Test String</h2>
+              <textarea id="test-input" rows="10" class="w-full p-2 border-2 border-[var(--border-color)] rounded focus:border-[var(--primary-color)]" placeholder="Enter text to test..."></textarea>
+            </div>
+          </div>
+
+          <!-- Right section -->
+          <div class="tool-section flex flex-col gap-4 flex-1">
+            <h2 class="font-semibold text-lg flex items-center gap-2"><i class="fas fa-search text-[var(--primary-color)]"></i> Matches <span id="match-count" class="ml-2 text-sm text-[var(--primary-color)]"></span></h2>
+            <div id="regex-output" class="flex-1 min-h-[200px] border-2 border-[var(--border-color)] rounded p-3 bg-gray-50 overflow-auto"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full px-4 py-2 text-center text-sm text-[var(--text-color)]">
+      © 2024 Online Formatting Tools. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const regexInput = document.getElementById('regex-input');
+      const testInput = document.getElementById('test-input');
+      const output = document.getElementById('regex-output');
+      const clearBtn = document.getElementById('clear-btn');
+      const exampleBtn = document.getElementById('example-btn');
+      const flagCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+      const matchCount = document.getElementById('match-count');
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+      function getFlags() {
+        return Array.from(flagCheckboxes).filter(cb=>cb.checked).map(cb=>cb.value).join('');
+      }
+      function testRegex() {
+        output.innerHTML = '';
+        matchCount.textContent = '';
+        const pattern = regexInput.value.trim();
+        const text = testInput.value;
+        const flags = getFlags();
+
+        if (!pattern && !text) { 
+          output.innerHTML = '<div class="no-match">Enter pattern and text above.</div>'; 
+          return; 
+        }
+        if (!pattern) { output.textContent = text; return; }
+        if (!text) { output.innerHTML = '<div class="no-match">Enter text to test.</div>'; return; }
+
+        let regex;
+        try { regex = new RegExp(pattern, flags); }
+        catch(e) { output.innerHTML = `<div class="error">Invalid Regex: ${escapeHtml(e.message)}</div>`; return; }
+
+        let matches=[];
+        try {
+          if(flags.includes('g')) matches = [...text.matchAll(regex)];
+          else { 
+            const m = text.match(regex); 
+            if(m) matches.push({0:m[0], index:m.index}); 
+          }
+        } catch(e) {
+          output.innerHTML = `<div class="error">Matching Error: ${escapeHtml(e.message)}</div>`; 
+          return;
+        }
+
+        if(matches.length === 0) {
+          output.textContent = text;
+          output.insertAdjacentHTML('beforeend','<div class="no-match">No matches found.</div>');
+          return;
+        }
+
+        matchCount.textContent = `(${matches.length} match${matches.length>1?'es':''})`;
+        let last=0, html='';
+        matches.forEach(m=>{
+          if(typeof m.index!=='number')return;
+          html += escapeHtml(text.slice(last, m.index));
+          html += `<mark>${escapeHtml(m[0])}</mark>`;
+          last = m.index + m[0].length;
+        });
+        html += escapeHtml(text.slice(last));
+        output.innerHTML = html;
+      }
+      function clearAll(){
+        regexInput.value = '';
+        testInput.value = '';
+        flagCheckboxes.forEach(cb=>cb.checked = cb.value==='g');
+        testRegex();
+      }
+      function loadExample(){
+        regexInput.value = '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}';
+        testInput.value = 'Emails: support@example.com, test123@domain.org. Not an email: hello@com';
+        flagCheckboxes.forEach(cb=>cb.checked = cb.value==='g');
+        testRegex();
+      }
+      function applyTheme(t){
+        document.documentElement.setAttribute('data-theme', t);
+        themeToggle.innerHTML = t==='dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+
+      regexInput.addEventListener('input', testRegex);
+      testInput.addEventListener('input', testRegex);
+      flagCheckboxes.forEach(cb=>cb.addEventListener('change', testRegex));
+      clearBtn.addEventListener('click', clearAll);
+      exampleBtn.addEventListener('click', loadExample);
+
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      applyTheme(savedTheme);
+      themeToggle.addEventListener('click',()=>{
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur==='dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+
+      testRegex();
+    });
+  </script>
+</body>
+</html>

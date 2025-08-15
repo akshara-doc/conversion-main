@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online JavaScript Formatter and Validator tool. Instantly format, validate, and beautify your JavaScript code with our easy-to-use tool. Features include syntax highlighting and error detection.">
+    <meta name="keywords" content="JavaScript formatter, JavaScript validator, JavaScript beautifier, JavaScript tool, online JavaScript tool, JavaScript parser, JavaScript syntax checker, JavaScript pretty print, JavaScript editor online, free JavaScript tools">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online JavaScript Validator & Formatter Tool | JavaScript Tools">
+    <meta property="og:description" content="Format, validate, and beautify your JavaScript code instantly with our free online JavaScript formatter tool. Features include syntax highlighting and error detection.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/javascript.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online JavaScript Validator & Formatter Tool">
+    <meta name="twitter:description" content="Format, validate, and beautify your JavaScript code instantly with our free online JavaScript formatter tool.">
+
+    <title>Free Online JavaScript Validator & Formatter Tool | Best JavaScript Formatter</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JavaScript Formatter & Validator",
+      "description": "Free online tool to format and validate JavaScript code",
+      "url": "https://onlineformattertool.store/javascript.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- JS Beautify CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.9/beautify.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #f43f5e;
+            --success-color: #22c55e;
+            --background-color: #f9fafb;
+            --text-color: #374151;
+            --header-bg: #ffffff;
+            --header-text: #1f2937;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa;
+            --secondary-color: #34d399;
+            --accent-color: #fb7185;
+            --success-color: #34d399;
+            --background-color: #1f2937;
+            --text-color: #e5e7eb;
+            --header-bg: #111827;
+            --header-text: #e5e7eb;
+            --border-color: #4b5563;
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        textarea, .js-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .js-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        #js-tool {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .tool-section {
+            flex: 1;
+        }
+
+        #js-input, #js-output {
+            height: 100% !important;
+            min-height: 600px;
+        }
+
+        /* Basic syntax highlighting for <pre> */
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre .keyword { color: #ff79c6; }
+        pre .string { color: #f1fa8c; }
+        pre .comment { color: #6272a4; }
+        pre .function { color: #50fa7b; }
+
+        /* Full-screen output styling */
+        #js-output.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            height: 100vh !important;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            margin: 0;
+            background: var(--background-color);
+        }
+
+        /* Hide other elements when fullscreen */
+        .fullscreen-hidden {
+            display: none;
+        }
+
+        /* Header buttons styling */
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Fullscreen buttons styling */
+        #js-output.fullscreen .fullscreen-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (min-width: 1024px) {
+            #js-tool {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+
+        /* Fallback styles if Tailwind fails */
+        #js-output {
+            position: relative;
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            background: #f9fafb;
+            overflow: auto;
+        }
+        [data-theme="dark"] #js-output {
+            border-color: #4b5563;
+            background: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="js-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-file-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Input JavaScript</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="validate-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-check-circle"></i> Validate</button>
+                                <button id="format-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-magic"></i> Format</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="js-input" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20 resize-none" placeholder="Paste your JavaScript code here..."></textarea>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Formatted Output</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="fullscreen-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand"></i> Fullscreen</button>
+                                <button id="copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div id="js-output" class="relative w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto js-output">
+                            <div class="fullscreen-buttons hidden">
+                                <button id="fullscreen-toggle-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress"></i> Exit Fullscreen</button>
+                                <button id="fullscreen-copy-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <div id="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const jsInput = document.getElementById('js-input');
+            const validateBtn = document.getElementById('validate-btn');
+            const formatBtn = document.getElementById('format-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const outputContent = document.getElementById('output-content');
+            const jsOutput = document.getElementById('js-output');
+            const header = document.querySelector('header');
+            const inputSection = document.querySelector('#js-tool > div:first-child');
+            const footer = document.querySelector('footer');
+            const fullscreenButtons = document.querySelector('.fullscreen-buttons');
+            const fullscreenToggleBtn = document.getElementById('fullscreen-toggle-btn');
+            const fullscreenCopyBtn = document.getElementById('fullscreen-copy-btn');
+
+            let formattedJS = ''; // Store formatted JavaScript for copying
+            let isFullscreen = false;
+
+            // Basic syntax highlighting for <pre>
+            function highlightCode(code) {
+                return code
+                    .replace(/(function|return|const|let|var)\b/g, '<span class="keyword">$1</span>')
+                    .replace(/"([^"]*)"/g, '<span class="string">"$1"</span>')
+                    .replace(/\/\/(.*)$/gm, '<span class="comment">//$1</span>')
+                    .replace(/\b(isObjectLike)\b/g, '<span class="function">$1</span>');
+            }
+
+            // Function to validate JavaScript
+            function validateJS() {
+                try {
+                    if (!jsInput.value.trim()) {
+                        outputContent.innerHTML = '<div class="error">Input is empty</div>';
+                        return;
+                    }
+                    new Function(jsInput.value);
+                    outputContent.innerHTML = '<div class="success">Valid JavaScript</div>';
+                } catch (e) {
+                    console.error('Validation error:', e);
+                    outputContent.innerHTML = `<div class="error">Invalid JavaScript: ${e.message}</div>`;
+                }
+            }
+
+            // Function to format JavaScript
+            function formatJS() {
+                try {
+                    if (!jsInput.value.trim()) {
+                        outputContent.innerHTML = '<div class="error">Input is empty</div>';
+                        return;
+                    }
+                    // Validate syntax
+                    new Function(jsInput.value);
+                    // Format with js-beautify
+                    formattedJS = js_beautify(jsInput.value, {
+                        indent_size: 4,
+                        space_in_empty_paren: true
+                    });
+                    outputContent.innerHTML = `<pre>${highlightCode(formattedJS)}</pre>`;
+                    fullscreenBtn.classList.remove('disabled');
+                    copyBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                } catch (e) {
+                    console.error('Formatting error:', e);
+                    outputContent.innerHTML = `<div class="error">Invalid JavaScript: ${e.message}</div>`;
+                }
+            }
+
+            // Function to toggle fullscreen mode
+            function toggleFullscreen() {
+                isFullscreen = !isFullscreen;
+                jsOutput.classList.toggle('fullscreen', isFullscreen);
+                header.classList.toggle('fullscreen-hidden', isFullscreen);
+                inputSection.classList.toggle('fullscreen-hidden', isFullscreen);
+                footer.classList.toggle('fullscreen-hidden', isFullscreen);
+                fullscreenButtons.classList.toggle('hidden', !isFullscreen);
+                fullscreenBtn.classList.toggle('disabled', isFullscreen);
+                copyBtn.classList.toggle('disabled', isFullscreen);
+            }
+
+            // Function to clear input and output
+            function clear() {
+                try {
+                    jsInput.value = '';
+                    outputContent.innerHTML = '';
+                    fullscreenBtn.classList.add('disabled');
+                    copyBtn.classList.add('disabled');
+                    fullscreenCopyBtn.classList.add('disabled');
+                    if (isFullscreen) {
+                        toggleFullscreen();
+                    }
+                } catch (e) {
+                    console.error('Error in clear:', e);
+                }
+            }
+
+            // Function to copy formatted JavaScript to clipboard
+            function copyJS() {
+                try {
+                    if (formattedJS) {
+                        navigator.clipboard.writeText(formattedJS).then(() => {
+                            alert('Formatted JavaScript copied to clipboard!');
+                        }).catch(err => {
+                            console.error('Copy error:', err);
+                            alert('Failed to copy JavaScript to clipboard.');
+                        });
+                    } else {
+                        alert('Nothing to copy.');
+                    }
+                } catch (e) {
+                    console.error('Error in copyJS:', e);
+                }
+            }
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                try {
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                        localStorage.setItem('theme', 'light');
+                        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    }
+                } catch (e) {
+                    console.error('Error in theme toggle:', e);
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Keyboard Navigation
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        element.click();
+                    }
+                });
+            });
+
+            // Event listeners
+            validateBtn.addEventListener('click', validateJS);
+            formatBtn.addEventListener('click', formatJS);
+            clearBtn.addEventListener('click', clear);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            copyBtn.addEventListener('click', copyJS);
+            fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+            fullscreenCopyBtn.addEventListener('click', copyJS);
+
+            // Check for js-beautify availability
+            if (!window.js_beautify) {
+                console.error('js-beautify not loaded. Formatting may fail.');
+                outputContent.innerHTML = '<div class="error">Error: js-beautify library not loaded. Please check your internet connection.</div>';
+            }
+        });
+    </script>
+</body>
+</html>

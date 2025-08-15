@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Online Base64 Encoder & Decoder Tool</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --primary-color: #3b82f6;
+    --secondary-color: #10b981;
+    --accent-color: #f43f5e;
+    --success-color: #22c55e;
+    --background-color: #f9fafb;
+    --text-color: #374151;
+    --header-bg: #fff;
+    --header-text: #1f2937;
+    --border-color: #e5e7eb;
+  }
+  [data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --secondary-color: #34d399;
+    --accent-color: #fb7185;
+    --success-color: #34d399;
+    --background-color: #1f2937;
+    --text-color: #e5e7eb;
+    --header-bg: #111827;
+    --header-text: #e5e7eb;
+    --border-color: #4b5563;
+  }
+  .error {
+    color: var(--accent-color);
+    background: rgba(244, 63, 94, 0.1);
+    border-left: 3px solid var(--accent-color);
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+  }
+  .success {
+    color: var(--success-color);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  textarea,
+  .output-box {
+    font-family: 'Fira Code', monospace;
+  }
+  button.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  iframe.pdf-viewer {
+    width: 100%;
+    height: 600px;
+    border: none;
+  }
+  img.image-viewer {
+    max-width: 100%;
+    max-height: 600px;
+    display: block;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body class="bg-[var(--background-color)] text-[var(--text-color)]">
+  <div class="page-container flex flex-col min-h-screen">
+    <div class="content-wrapper flex flex-col flex-1">
+
+      <!-- Header -->
+      <header class="bg-[var(--header-bg)] shadow p-4 sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+          <a href="/" class="flex items-center gap-2">
+            <i class="fas fa-code text-[var(--primary-color)] text-3xl"></i>
+            <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+          </a>
+          <nav class="flex items-center gap-4">
+            <a href="/" class="px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10">Home</a>
+            <button id="theme-toggle" class="text-xl"><i class="fas fa-moon"></i></button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Tool -->
+      <main class="flex-1 p-4">
+        <div
+          id="base64-tool"
+          class="flex flex-col lg:flex-row gap-4 max-w-6xl mx-auto"
+        >
+          <!-- Input Section -->
+          <section class="flex-1 flex flex-col gap-4">
+            <div>
+              <div
+                class="flex justify-between items-center text-xl font-semibold"
+              >
+                <span
+                  ><i class="fas fa-key text-[var(--primary-color)]"></i>
+                  Input Text / Base64</span
+                >
+                <div class="flex gap-2">
+                  <button
+                    id="encode-btn"
+                    class="bg-[var(--primary-color)] text-white px-3 py-1 rounded text-sm hover:bg-[var(--secondary-color)]"
+                  >
+                    <i class="fas fa-lock"></i> Encode
+                  </button>
+                  <button
+                    id="decode-btn"
+                    class="bg-[var(--primary-color)] text-white px-3 py-1 rounded text-sm hover:bg-[var(--secondary-color)]"
+                  >
+                    <i class="fas fa-unlock"></i> Decode
+                  </button>
+                  <button
+                    id="clear-btn"
+                    class="bg-[var(--accent-color)] text-white px-3 py-1 rounded text-sm hover:bg-red-600"
+                  >
+                    <i class="fas fa-trash-alt"></i> Clear
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="base64-input"
+                rows="8"
+                class="mt-2 p-3 border-2 border-[var(--border-color)] rounded w-full"
+                placeholder="Enter text to encode or Base64 to decode..."
+              ></textarea>
+            </div>
+          </section>
+
+          <!-- Output Section -->
+          <section class="flex-1 flex flex-col gap-4">
+            <div
+              class="flex justify-between items-center text-xl font-semibold"
+            >
+              <span
+                ><i class="fas fa-code text-[var(--primary-color)]"></i> Output</span
+              >
+              <div class="flex gap-2">
+                <button
+                  id="download-btn"
+                  class="bg-[var(--primary-color)] text-white px-3 py-1 rounded text-sm hover:bg-[var(--secondary-color)] disabled"
+                  disabled
+                >
+                  <i class="fas fa-download"></i> Download
+                </button>
+                <button
+                  id="fullscreen-btn"
+                  class="bg-[var(--success-color)] text-white px-3 py-1 rounded text-sm hover:bg-green-600 disabled"
+                  disabled
+                >
+                  <i class="fas fa-expand"></i> Fullscreen
+                </button>
+                <button
+                  id="copy-btn"
+                  class="bg-[var(--success-color)] text-white px-3 py-1 rounded text-sm hover:bg-green-600 disabled"
+                  disabled
+                >
+                  <i class="fas fa-copy"></i> Copy
+                </button>
+              </div>
+            </div>
+            <div
+              id="output-box"
+              class="output-box flex-1 min-h-[200px] border-2 border-[var(--border-color)] rounded p-3 bg-gray-50 overflow-auto"
+            ></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="bg-[var(--header-bg)] p-4 text-center text-sm text-[var(--text-color)]"
+    >
+      © 2024 Online Formatting Tools. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('base64-input');
+      const outputBox = document.getElementById('output-box');
+      const encodeBtn = document.getElementById('encode-btn');
+      const decodeBtn = document.getElementById('decode-btn');
+      const clearBtn = document.getElementById('clear-btn');
+      const copyBtn = document.getElementById('copy-btn');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const downloadBtn = document.getElementById('download-btn');
+      const themeToggle = document.getElementById('theme-toggle');
+
+      let outputText = '';
+      let fileBlob = null;
+      let isPDF = false;
+      let isImage = false;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+      function enableOutput(enable) {
+        [copyBtn, fullscreenBtn, downloadBtn].forEach((btn) => {
+          btn.disabled = !enable;
+          btn.classList.toggle('disabled', !enable);
+        });
+      }
+
+      // Helper: Detect file type from magic numbers
+      function detectFileType(binary) {
+        // PDF: %PDF-
+        if (binary.startsWith('%PDF')) return 'pdf';
+        // PNG Signature:  89 50 4E 47 0D 0A 1A 0A (last 4 bytes checked only here)
+        if (
+          binary.charCodeAt(0) === 0x89 &&
+          binary.substring(1, 4) === 'PNG'
+        )
+          return 'png';
+        // JPEG Signature: FF D8 FF (first 3 bytes)
+        if (
+          binary.charCodeAt(0) === 0xff &&
+          binary.charCodeAt(1) === 0xd8 &&
+          binary.charCodeAt(2) === 0xff
+        )
+          return 'jpeg';
+        // GIF Signature: GIF87a or GIF89a
+        if (binary.startsWith('GIF87a') || binary.startsWith('GIF89a'))
+          return 'gif';
+
+        return null;
+      }
+
+      function encodeBase64() {
+        try {
+          outputText = btoa(unescape(encodeURIComponent(input.value)));
+          fileBlob = new Blob([outputText], { type: 'text/plain' });
+          isPDF = false;
+          isImage = false;
+          outputBox.innerHTML = `<div class="success">${escapeHtml(
+            outputText
+          )}</div>`;
+          enableOutput(true);
+        } catch (e) {
+          outputBox.innerHTML = `<div class="error">Encoding Error: ${escapeHtml(
+            e.message
+          )}</div>`;
+          enableOutput(false);
+        }
+      }
+      function decodeBase64() {
+        try {
+          const base64Trimmed = input.value.trim();
+          const binary = atob(base64Trimmed);
+          const fileType = detectFileType(binary);
+
+          // Reset flags
+          isPDF = false;
+          isImage = false;
+          fileBlob = null;
+          outputText = '';
+
+          if (fileType === 'pdf') {
+            isPDF = true;
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            fileBlob = new Blob([bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(fileBlob);
+            outputBox.innerHTML = `<embed src="${url}" type="application/pdf" width="100%" height="600px" />`;
+            enableOutput(true);
+            copyBtn.disabled = true;
+            copyBtn.classList.add('disabled');
+          } else if (fileType === 'png' || fileType === 'jpeg' || fileType === 'gif') {
+            isImage = true;
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            let mime = 'image/png';
+            if (fileType === 'jpeg') mime = 'image/jpeg';
+            else if (fileType === 'gif') mime = 'image/gif';
+            fileBlob = new Blob([bytes], { type: mime });
+            const url = URL.createObjectURL(fileBlob);
+            outputBox.innerHTML = `<img src="${url}" alt="Decoded Image" class="image-viewer" />`;
+            enableOutput(true);
+            copyBtn.disabled = true;
+            copyBtn.classList.add('disabled');
+          } else {
+            // Treat as plain text
+            outputText = decodeURIComponent(escape(binary));
+            fileBlob = new Blob([outputText], { type: 'text/plain' });
+            outputBox.innerHTML = `<div class="success">${escapeHtml(
+              outputText
+            )}</div>`;
+            enableOutput(true);
+            copyBtn.disabled = false;
+            copyBtn.classList.remove('disabled');
+          }
+        } catch (e) {
+          outputBox.innerHTML = `<div class="error">Decoding Error: Invalid Base64 or corrupted data</div>`;
+          enableOutput(false);
+        }
+      }
+      function clearAll() {
+        input.value = '';
+        outputBox.innerHTML = '';
+        outputText = '';
+        fileBlob = null;
+        isPDF = false;
+        isImage = false;
+        enableOutput(false);
+      }
+      function copyOutput() {
+        if (isPDF || isImage) {
+          alert('Copy not supported for PDF or image. Please use Download instead.');
+          return;
+        }
+        if (outputText) {
+          navigator.clipboard.writeText(outputText)
+            .then(() => alert('Output copied!'))
+            .catch(() => alert('Copy failed.'));
+        }
+      }
+      function fullscreenOutput() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (outputBox.requestFullscreen) {
+          outputBox.requestFullscreen();
+        } else if (outputBox.webkitRequestFullscreen) {
+          outputBox.webkitRequestFullscreen();
+        }
+      }
+      function downloadFile() {
+        if (!fileBlob) {
+          alert('Nothing to download.');
+          return;
+        }
+        const url = URL.createObjectURL(fileBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        if (isPDF) a.download = 'decoded.pdf';
+        else if (isImage) {
+          if (fileBlob.type === 'image/png') a.download = 'decoded.png';
+          else if (fileBlob.type === 'image/jpeg') a.download = 'decoded.jpg';
+          else if (fileBlob.type === 'image/gif') a.download = 'decoded.gif';
+          else a.download = 'decoded.img';
+        } else a.download = 'decoded.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeToggle.innerHTML =
+          t === 'dark'
+            ? '<i class="fas fa-sun"></i>'
+            : '<i class="fas fa-moon"></i>';
+      }
+
+      // Event listeners
+      encodeBtn.addEventListener('click', encodeBase64);
+      decodeBtn.addEventListener('click', decodeBase64);
+      clearBtn.addEventListener('click', clearAll);
+      copyBtn.addEventListener('click', copyOutput);
+      fullscreenBtn.addEventListener('click', fullscreenOutput);
+      downloadBtn.addEventListener('click', downloadFile);
+
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      applyTheme(savedTheme);
+      themeToggle.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const next = cur === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+
+      // Initially disable output action buttons
+      enableOutput(false);
+    });
+  </script>
+</body>
+</html>

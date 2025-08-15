@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online XML Validator and Formatter tool. Instantly format, validate, and beautify your XML data with our easy-to-use tool. Features include syntax highlighting, error detection, and copy functionality.">
+    <meta name="keywords" content="XML validator, XML formatter, XML beautifier, XML tool, online XML tool, XML parser, XML syntax checker, XML pretty print, XML editor online, free XML tools">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online XML Validator & Formatter Tool | XML Tools">
+    <meta property="og:description" content="Format, validate and beautify your XML data instantly with our free online XML formatter tool. Features include syntax highlighting and error detection.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/xml.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online XML Validator & Formatter Tool">
+    <meta name="twitter:description" content="Format, validate and beautify your XML data instantly with our free online XML formatter tool.">
+
+    <title>Free Online XML Validator & Formatter Tool | Best XML Formatter</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "XML Formatter & Validator",
+      "description": "Free online tool to format and validate XML data",
+      "url": "https://onlineformattertool.store/xml.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --accent-color: #f43f5e;
+            --success-color: #22c55e;
+            --background-color: #f9fafb;
+            --text-color: #374151;
+            --header-bg: #ffffff;
+            --header-text: #1f2937;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa;
+            --secondary-color: #34d399;
+            --accent-color: #fb7185;
+            --success-color: #34d399;
+            --background-color: #1f2937;
+            --text-color: #e5e7eb;
+            --header-bg: #111827;
+            --header-text: #e5e7eb;
+            --border-color: #4b5563;
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .xml-node {
+            margin-left: 20px;
+            padding: 0;
+            list-style: none;
+            border-left: 1px dashed rgba(74, 144, 226, 0.2);
+        }
+
+        .xml-tag {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .xml-value {
+            color: var(--secondary-color);
+        }
+
+        .xml-attribute { color: #f59e0b; }
+        .xml-string { color: #22c55e; }
+
+        .xml-toggle {
+            cursor: pointer;
+            color: var(--primary-color);
+            margin-right: 6px;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .xml-toggle::before {
+            content: "▶";
+            font-size: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .xml-toggle.expanded::before {
+            transform: rotate(90deg);
+        }
+
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        textarea, .xml-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .xml-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        #xml-tool {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .tool-section {
+            flex: 1;
+        }
+
+        #xml-input, #xml-output {
+            height: 100% !important;
+            min-height: 600px;
+        }
+
+        /* Full-screen output styling */
+        #xml-output.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            height: 100vh !important;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            margin: 0;
+            background: var(--background-color);
+        }
+
+        /* Hide other elements when fullscreen */
+        .fullscreen-hidden {
+            display: none;
+        }
+
+        /* Header buttons styling */
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Fullscreen buttons styling */
+        #xml-output.fullscreen .fullscreen-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (min-width: 1024px) {
+            #xml-tool {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="xml-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-file-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Input XML</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="validate-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-check-circle"></i> Validate</button>
+                                <button id="format-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-magic"></i> Format</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="xml-input" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20 resize-none" placeholder="Paste your XML here..."></textarea>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Formatted Output</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="expand-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="collapse-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand"></i> Fullscreen</button>
+                                <button id="copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div id="xml-output" class="relative w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto xml-output">
+                            <div class="fullscreen-buttons hidden">
+                                <button id="fullscreen-expand-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="fullscreen-collapse-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-toggle-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress"></i> Exit Fullscreen</button>
+                                <button id="fullscreen-copy-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <div id="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const xmlInput = document.getElementById('xml-input');
+            const validateBtn = document.getElementById('validate-btn');
+            const formatBtn = document.getElementById('format-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const expandAllBtn = document.getElementById('expand-all-btn');
+            const collapseAllBtn = document.getElementById('collapse-all-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const outputContent = document.getElementById('output-content');
+            const xmlOutput = document.getElementById('xml-output');
+            const header = document.querySelector('header');
+            const inputSection = document.querySelector('#xml-tool > div:first-child');
+            const footer = document.querySelector('footer');
+            const fullscreenButtons = document.querySelector('.fullscreen-buttons');
+            const fullscreenExpandBtn = document.getElementById('fullscreen-expand-btn');
+            const fullscreenCollapseBtn = document.getElementById('fullscreen-collapse-btn');
+            const fullscreenToggleBtn = document.getElementById('fullscreen-toggle-btn');
+            const fullscreenCopyBtn = document.getElementById('fullscreen-copy-btn');
+
+            let formattedXML = ''; // Store formatted XML for copying
+            let isFullscreen = false;
+
+            // Function to recursively expand or collapse all child nodes
+            function toggleAllChildren(element, expand) {
+                const childUl = element.querySelector('ul');
+                if (childUl) {
+                    childUl.style.display = expand ? 'block' : 'none';
+                    const childToggles = childUl.querySelectorAll('.xml-toggle');
+                    childToggles.forEach(toggle => {
+                        toggle.classList.toggle('expanded', expand);
+                        toggleAllChildren(toggle.parentElement, expand);
+                    });
+                }
+            }
+
+            // Function to parse XML string to DOM
+            function parseXML(xmlString) {
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlString, 'application/xml');
+                const errorNode = xmlDoc.querySelector('parsererror');
+                if (errorNode) {
+                    throw new Error('Invalid XML');
+                }
+                return xmlDoc;
+            }
+
+            // Function to format XML with indentation
+            function formatXML(xmlString) {
+                const xmlDoc = parseXML(xmlString);
+                const xslt = `
+                    <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+                        <xsl:output method="xml" indent="yes" omit-xml-declaration="yes"/>
+                        <xsl:strip-space elements="*"/>
+                        <xsl:template match="@*|node()">
+                            <xsl:copy>
+                                <xsl:apply-templates select="@*|node()"/>
+                            </xsl:copy>
+                        </xsl:template>
+                    </xsl:stylesheet>
+                `;
+                const xsltProcessor = new XSLTProcessor();
+                const xsltDoc = parseXML(xslt);
+                xsltProcessor.importStylesheet(xsltDoc);
+                const resultDoc = xsltProcessor.transformToDocument(xmlDoc);
+                return new XMLSerializer().serializeToString(resultDoc);
+            }
+
+            // Function to render XML with individual toggles
+            function renderXML(node, parentElement, level = 0) {
+                if (!node || node.nodeType === 3) return; // Skip text nodes
+                const ul = document.createElement('ul');
+                ul.classList.add('xml-node');
+
+                Array.from(node.childNodes).forEach(child => {
+                    if (child.nodeType === 1) { // Element nodes only
+                        const li = document.createElement('li');
+                        const toggle = document.createElement('span');
+                        toggle.classList.add('xml-toggle');
+                        toggle.addEventListener('click', function () {
+                            toggle.classList.toggle('expanded');
+                            toggleAllChildren(li, toggle.classList.contains('expanded'));
+                        });
+                        li.appendChild(toggle);
+
+                        const tagSpan = document.createElement('span');
+                        tagSpan.classList.add('xml-tag');
+                        tagSpan.textContent = `<${child.nodeName}`;
+                        li.appendChild(tagSpan);
+
+                        // Handle attributes
+                        if (child.attributes.length) {
+                            Array.from(child.attributes).forEach(attr => {
+                                const attrSpan = document.createElement('span');
+                                attrSpan.classList.add('xml-attribute');
+                                attrSpan.textContent = ` ${attr.name}="${attr.value}"`;
+                                li.appendChild(attrSpan);
+                            });
+                        }
+                        tagSpan.textContent += '>';
+
+                        if (child.childNodes.length > 1 || (child.firstChild && child.firstChild.nodeType === 1)) {
+                            const childUl = document.createElement('ul');
+                            childUl.classList.add('xml-node');
+                            childUl.style.display = 'none'; // Initially collapsed
+                            li.appendChild(childUl);
+                            renderXML(child, childUl, level + 1);
+                        } else if (child.textContent.trim()) {
+                            const valueSpan = document.createElement('span');
+                            valueSpan.classList.add('xml-string');
+                            valueSpan.textContent = child.textContent.trim();
+                            li.appendChild(valueSpan);
+                        }
+
+                        const closeTag = document.createElement('span');
+                        closeTag.classList.add('xml-tag');
+                        closeTag.textContent = `</${child.nodeName}>`;
+                        li.appendChild(closeTag);
+
+                        ul.appendChild(li);
+                    }
+                });
+
+                if (ul.childNodes.length) {
+                    parentElement.appendChild(ul);
+                }
+            }
+
+            // Function to validate XML
+            function validateXML() {
+                try {
+                    parseXML(xmlInput.value);
+                    outputContent.innerHTML = '<div class="success">Valid XML</div>';
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Invalid XML: ${e.message}</div>`;
+                }
+            }
+
+            // Function to format XML
+            function formatXMLHandler() {
+                try {
+                    formattedXML = formatXML(xmlInput.value);
+                    const xmlDoc = parseXML(formattedXML);
+                    outputContent.innerHTML = '';
+                    renderXML(xmlDoc, outputContent);
+                    expandAllBtn.classList.remove('disabled');
+                    collapseAllBtn.classList.remove('disabled');
+                    fullscreenBtn.classList.remove('disabled');
+                    copyBtn.classList.remove('disabled');
+                    fullscreenExpandBtn.classList.remove('disabled');
+                    fullscreenCollapseBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Invalid XML: ${e.message}</div>`;
+                }
+            }
+
+            // Function to clear input and output
+            function clear() {
+                xmlInput.value = '';
+                outputContent.innerHTML = '';
+                expandAllBtn.classList.add('disabled');
+                collapseAllBtn.classList.add('disabled');
+                fullscreenBtn.classList.add('disabled');
+                copyBtn.classList.add('disabled');
+                fullscreenExpandBtn.classList.add('disabled');
+                fullscreenCollapseBtn.classList.add('disabled');
+                fullscreenCopyBtn.classList.add('disabled');
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+            }
+
+            // Function to expand all nodes
+            function expandAll() {
+                const toggles = document.querySelectorAll('.xml-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.add('expanded');
+                    toggleAllChildren(toggle.parentElement, true);
+                });
+            }
+
+            // Function to collapse all nodes
+            function collapseAll() {
+                const toggles = document.querySelectorAll('.xml-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.remove('expanded');
+                    toggleAllChildren(toggle.parentElement, false);
+                });
+            }
+
+            // Function to toggle fullscreen mode
+            function toggleFullscreen() {
+                isFullscreen = !isFullscreen;
+                xmlOutput.classList.toggle('fullscreen', isFullscreen);
+                header.classList.toggle('fullscreen-hidden', isFullscreen);
+                inputSection.classList.toggle('fullscreen-hidden', isFullscreen);
+                footer.classList.toggle('fullscreen-hidden', isFullscreen);
+                fullscreenButtons.classList.toggle('hidden', !isFullscreen);
+                fullscreenBtn.classList.toggle('disabled', isFullscreen);
+                expandAllBtn.classList.toggle('disabled', isFullscreen);
+                collapseAllBtn.classList.toggle('disabled', isFullscreen);
+                copyBtn.classList.toggle('disabled', isFullscreen);
+            }
+
+            // Function to copy formatted XML to clipboard
+            function copyXML() {
+                navigator.clipboard.writeText(formattedXML).then(() => {
+                    alert('Formatted XML copied to clipboard!');
+                }).catch(() => {
+                    alert('Failed to copy XML to clipboard.');
+                });
+            }
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Keyboard Navigation
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        element.click();
+                    }
+                });
+            });
+
+            // Event listeners
+            validateBtn.addEventListener('click', validateXML);
+            formatBtn.addEventListener('click', formatXMLHandler);
+            clearBtn.addEventListener('click', clear);
+            expandAllBtn.addEventListener('click', expandAll);
+            collapseAllBtn.addEventListener('click', collapseAll);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            copyBtn.addEventListener('click', copyXML);
+            fullscreenExpandBtn.addEventListener('click', expandAll);
+            fullscreenCollapseBtn.addEventListener('click', collapseAll);
+            fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+            fullscreenCopyBtn.addEventListener('click', copyXML);
+        });
+    </script>
+</body>
+</html>

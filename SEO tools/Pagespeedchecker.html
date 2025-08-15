@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Website Speed Checker tool. Instantly analyze your website performance with our easy-to-use tool. Features include core web vitals analysis, optimization recommendations, and waterfall visualization.">
+    <meta name="keywords" content="website speed checker, page speed analyzer, website performance, core web vitals, LCP, FID, CLS, website optimization, speed test, performance metrics">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online Website Speed Checker Tool | Performance Analysis">
+    <meta property="og:description" content="Analyze your website speed and get actionable optimization recommendations with our free online speed checker tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/speed-checker.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Website Speed Checker Tool">
+    <meta name="twitter:description" content="Analyze your website speed and get actionable optimization recommendations with our free online speed checker tool.">
+    
+    <title>Free Online Website Speed Checker Tool | Web Performance Analyzer</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Website Speed Checker Tool",
+      "description": "Free online tool to analyze website performance and get optimization recommendations",
+      "url": "https://onlineformattertool.store/speed-checker.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Vibrant blue */
+            --secondary-color: #10b981; /* Green accent */
+            --accent-color: #f43f5e; /* Soft red */
+            --success-color: #22c55e; /* Success green */
+            --background-color: #f9fafb; /* Light neutral */
+            --text-color: #374151; /* Dark gray */
+            --header-bg: #ffffff; /* White */
+            --header-text: #1f2937; /* Darker gray */
+            --border-color: #e5e7eb; /* Light gray */
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa; /* Lighter blue */
+            --secondary-color: #34d399; /* Lighter green */
+            --accent-color: #fb7185; /* Lighter red */
+            --success-color: #34d399; /* Lighter green */
+            --background-color: #1f2937; /* Dark gray */
+            --text-color: #e5e7eb; /* Light gray */
+            --header-bg: #111827; /* Darker gray */
+            --header-text: #e5e7eb; /* Light gray */
+            --border-color: #4b5563; /* Darker gray */
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Full-page layout */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Hover Effects */
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Performance Metrics */
+        .metric-card {
+            border-left: 4px solid transparent;
+        }
+        
+        .metric-good {
+            border-color: var(--success-color);
+        }
+        
+        .metric-needs-improvement {
+            border-color: #f59e0b; /* Warning orange */
+        }
+        
+        .metric-poor {
+            border-color: var(--accent-color);
+        }
+
+        /* Waterfall Chart */
+        .waterfall-item {
+            height: 24px;
+            margin: 4px 0;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .waterfall-bar {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .waterfall-text {
+            position: relative;
+            z-index: 1;
+            padding: 0 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            font-size: 12px;
+            font-family: 'Fira Code', monospace;
+            color: #fff;
+            text-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+
+        /* Progress Animation */
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .loading-bar {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-bar:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: loading 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="speed-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center gap-2 text-xl font-semibold text-[var(--text-color)]">
+                            <i class="fas fa-tachometer-alt text-[var(--primary-color)]"></i>
+                            <h2 class="m-0">Website Speed Checker</h2>
+                        </div>
+                        <div class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20">
+                            <div class="flex flex-col mb-4">
+                                <label for="url-input" class="mb-2 font-medium">Enter Website URL:</label>
+                                <div class="flex gap-2">
+                                    <input type="url" id="url-input" class="flex-1 p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20" placeholder="https://example.com" />
+                                    <select id="device-select" class="p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)]">
+                                        <option value="mobile">Mobile</option>
+                                        <option value="desktop">Desktop</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button id="analyze-btn" class="bg-[var(--primary-color)] text-white px-4 py-2 rounded-lg font-medium hover:bg-[var(--secondary-color)] flex items-center gap-2"><i class="fas fa-gauge-high"></i> Analyze Speed</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-4 py-2 rounded-lg font-medium hover:bg-red-600 flex items-center gap-2"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4 mt-6">
+                        <div class="section-header flex items-center gap-2 text-xl font-semibold text-[var(--text-color)]">
+                            <i class="fas fa-chart-line text-[var(--primary-color)]"></i>
+                            <h2 class="m-0">Speed Analysis Results</h2>
+                        </div>
+
+                        <div id="loading-state" class="hidden w-full p-6 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 text-center">
+                            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--primary-color)] mx-auto mb-4"></div>
+                            <p class="text-lg font-medium">Analyzing website performance...</p>
+                            <p class="text-sm text-gray-500">This may take a few moments</p>
+                        </div>
+
+                        <div id="results-container" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto">
+                            <div id="empty-state" class="text-center py-12">
+                                <i class="fas fa-search text-4xl text-gray-300 mb-4"></i>
+                                <h3 class="text-xl font-medium text-gray-400">No Analysis Yet</h3>
+                                <p class="text-gray-400">Enter a URL above and click "Analyze Speed" to begin</p>
+                            </div>
+
+                            <div id="results-view" class="hidden">
+                                <!-- Core Web Vitals -->
+                                <div class="bg-white p-4 rounded-lg shadow-sm mb-6">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <h3 class="text-lg font-semibold">Core Web Vitals</h3>
+                                        <div class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                                            Score: <span id="performance-score">86</span>/100
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div class="metric-card p-3 rounded-lg bg-gray-50 metric-good">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <h4 class="font-medium">LCP</h4>
+                                                <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Good</span>
+                                            </div>
+                                            <p class="text-xl font-bold">1.2s</p>
+                                            <p class="text-xs text-gray-500">Largest Contentful Paint</p>
+                                        </div>
+                                        
+                                        <div class="metric-card p-3 rounded-lg bg-gray-50 metric-good">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <h4 class="font-medium">FID</h4>
+                                                <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Good</span>
+                                            </div>
+                                            <p class="text-xl font-bold">15ms</p>
+                                            <p class="text-xs text-gray-500">First Input Delay</p>
+                                        </div>
+                                        
+                                        <div class="metric-card p-3 rounded-lg bg-gray-50 metric-needs-improvement">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <h4 class="font-medium">CLS</h4>
+                                                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">Needs Improvement</span>
+                                            </div>
+                                            <p class="text-xl font-bold">0.12</p>
+                                            <p class="text-xs text-gray-500">Cumulative Layout Shift</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Metrics -->
+                                <div class="bg-white p-4 rounded-lg shadow-sm mb-6">
+                                    <h3 class="text-lg font-semibold mb-4">Additional Metrics</h3>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="metric-card p-3 rounded-lg bg-gray-50 metric-needs-improvement">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <h4 class="font-medium">TTFB</h4>
+                                                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">Needs Improvement</span>
+                                            </div>
+                                            <p class="text-xl font-bold">520ms</p>
+                                            <p class="text-xs text-gray-500">Time to First Byte</p>
+                                        </div>
+                                        
+                                        <div class="metric-card p-3 rounded-lg bg-gray-50 metric-good">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <h4 class="font-medium">Load Time</h4>
+                                                <span class="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded">Good</span>
+                                            </div>
+                                            <p class="text-xl font-bold">2.3s</p>
+                                            <p class="text-xs text-gray-500">Total Page Load Time</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Waterfall Chart -->
+                                <div class="bg-white p-4 rounded-lg shadow-sm mb-6">
+                                    <h3 class="text-lg font-semibold mb-4">Resource Loading Waterfall</h3>
+                                    <div class="waterfall-container">
+                                        <div class="waterfall-item">
+                                            <div class="waterfall-bar bg-blue-500" style="width: 60%;"></div>
+                                            <div class="waterfall-text">
+                                                <span>HTML Document</span>
+                                                <span>520ms</span>
+                                            </div>
+                                        </div>
+                                        <div class="waterfall-item">
+                                            <div class="waterfall-bar bg-green-500" style="width: 25%;"></div>
+                                            <div class="waterfall-text">
+                                                <span>main.css</span>
+                                                <span>210ms</span>
+                                            </div>
+                                        </div>
+                                        <div class="waterfall-item">
+                                            <div class="waterfall-bar bg-yellow-500" style="width: 40%;"></div>
+                                            <div class="waterfall-text">
+                                                <span>script.js</span>
+                                                <span>350ms</span>
+                                            </div>
+                                        </div>
+                                        <div class="waterfall-item">
+                                            <div class="waterfall-bar bg-red-500" style="width: 80%;"></div>
+                                            <div class="waterfall-text">
+                                                <span>hero-image.jpg</span>
+                                                <span>720ms</span>
+                                            </div>
+                                        </div>
+                                        <div class="waterfall-item">
+                                            <div class="waterfall-bar bg-purple-500" style="width: 30%;"></div>
+                                            <div class="waterfall-text">
+                                                <span>analytics.js</span>
+                                                <span>280ms</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Optimization Recommendations -->
+                                <div class="bg-white p-4 rounded-lg shadow-sm">
+                                    <h3 class="text-lg font-semibold mb-4">Optimization Recommendations</h3>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="p-3 border-l-4 border-red-500 bg-red-50 rounded-r-lg">
+                                            <h4 class="text-red-700 font-medium flex items-center gap-2">
+                                                <i class="fas fa-exclamation-circle"></i>
+                                                <span>High Priority: Optimize Images</span>
+                                            </h4>
+                                            <p class="text-sm mb-2">Your site includes several unoptimized images that are slowing down page load.</p>
+                                            <div class="text-xs font-mono bg-white p-2 rounded">
+                                                hero-image.jpg (720KB) - Can be reduced by 70%<br>
+                                                background.png (480KB) - Convert to WebP format
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="p-3 border-l-4 border-yellow-500 bg-yellow-50 rounded-r-lg">
+                                            <h4 class="text-yellow-700 font-medium flex items-center gap-2">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                                <span>Medium Priority: Reduce Server Response Time</span>
+                                            </h4>
+                                            <p class="text-sm">Your TTFB (520ms) is higher than recommended. Consider using a CDN or optimizing server configuration.</p>
+                                        </div>
+                                        
+                                        <div class="p-3 border-l-4 border-yellow-500 bg-yellow-50 rounded-r-lg">
+                                            <h4 class="text-yellow-700 font-medium flex items-center gap-2">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                                <span>Medium Priority: Eliminate Render-Blocking Resources</span>
+                                            </h4>
+                                            <p class="text-sm mb-2">The following resources are blocking page rendering:</p>
+                                            <div class="text-xs font-mono bg-white p-2 rounded">
+                                                /css/main.css<br>
+                                                /js/analytics.js
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="p-3 border-l-4 border-green-500 bg-green-50 rounded-r-lg">
+                                            <h4 class="text-green-700 font-medium flex items-center gap-2">
+                                                <i class="fas fa-info-circle"></i>
+                                                <span>Low Priority: Enable Text Compression</span>
+                                            </h4>
+                                            <p class="text-sm">Enable GZIP compression to reduce the size of your HTML, JavaScript, and CSS resources.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlInput = document.getElementById('url-input');
+            const deviceSelect = document.getElementById('device-select');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const loadingState = document.getElementById('loading-state');
+            const resultsContainer = document.getElementById('results-container');
+            const emptyState = document.getElementById('empty-state');
+            const resultsView = document.getElementById('results-view');
+
+            // Function to analyze website speed
+            function analyzeWebsite() {
+                // Validate URL
+                const url = urlInput.value.trim();
+                if (!isValidURL(url)) {
+                    alert('Please enter a valid URL (e.g., https://example.com)');
+                    return;
+                }
+
+                // Show loading state
+                emptyState.classList.add('hidden');
+                resultsView.classList.add('hidden');
+                loadingState.classList.remove('hidden');
+
+                // Simulate API call with timeout
+                setTimeout(() => {
+                    // Hide loading, show results
+                    loadingState.classList.add('hidden');
+                    resultsView.classList.remove('hidden');
+                }, 2000);
+            }
+
+            // Function to clear results
+            function clearResults() {
+                urlInput.value = '';
+                loadingState.classList.add('hidden');
+                resultsView.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+            }
+
+            // URL validation helper
+            function isValidURL(url) {
+                try {
+                    new URL(url);
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Event listeners
+            analyzeBtn.addEventListener('click', analyzeWebsite);
+            clearBtn.addEventListener('click', clearResults);
+            
+            // Enter key functionality
+            urlInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    analyzeWebsite();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

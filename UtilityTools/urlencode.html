@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online URL Encoder and Decoder tool. Instantly encode or decode URLs and text with our easy-to-use tool. Features include real-time conversion, copy functionality, and clear output.">
+    <meta name="keywords" content="URL encoder, URL decoder, URL encode, URL decode, online URL converter, percent encoding, URL safe, free URL tools, URL encoder decoder">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online URL Encoder & Decoder Tool | URL Tools">
+    <meta property="og:description" content="Encode or decode URLs and text instantly with our free online URL encoder and decoder tool. Features real-time conversion and copy functionality.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/urlencode.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online URL Encoder & Decoder Tool">
+    <meta name="twitter:description" content="Encode or decode URLs and text instantly with our free online URL encoder and decoder tool.">
+    
+    <title>Free Online URL Encoder & Decoder Tool | Best URL Converter</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "URL Encoder & Decoder",
+      "description": "Free online tool to encode and decode URLs and text",
+      "url": "https://onlineformattertool.store/urlencode.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Vibrant blue */
+            --secondary-color: #10b981; /* Green accent */
+            --accent-color: #f43f5e; /* Soft red */
+            --success-color: #22c55e; /* Success green */
+            --background-color: #f9fafb; /* Light neutral */
+            --text-color: #374151; /* Dark gray */
+            --header-bg: #ffffff; /* White */
+            --header-text: #1f2937; /* Darker gray */
+            --border-color: #e5e7eb; /* Light gray */
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa; /* Lighter blue */
+            --secondary-color: #34d399; /* Lighter green */
+            --accent-color: #fb7185; /* Lighter red */
+            --success-color: #34d399; /* Lighter green */
+            --background-color: #1f2937; /* Dark gray */
+            --text-color: #e5e7eb; /* Light gray */
+            --header-bg: #111827; /* Darker gray */
+            --header-text: #e5e7eb; /* Light gray */
+            --border-color: #4b5563; /* Darker gray */
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Full-page layout */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Hover Effects */
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Error and Success */
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        /* Textarea and Output */
+        textarea, .url-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .url-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        /* Stretch input/output to fill available space */
+        #url-tool {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .tool-section {
+            flex: 1;
+        }
+
+        #url-input, #url-output {
+            height: 100% !important;
+            min-height: 600px;
+        }
+
+        /* Full-screen output styling */
+        #url-output.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            height: 100vh !important;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            margin: 0;
+            background: var(--background-color);
+        }
+
+        /* Hide other elements when fullscreen */
+        .fullscreen-hidden {
+            display: none;
+        }
+
+        /* Header buttons styling */
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Fullscreen buttons styling */
+        #url-output.fullscreen .fullscreen-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background: var(--background-color);
+            border: 2px solid var(--border-color);
+            border-radius: 0.375rem;
+            padding: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .explanation-box h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+        }
+
+        .explanation-box p {
+            margin: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        @media (min-width: 1024px) {
+            #url-tool {
+                flex-direction: row;
+                gap: 1rem;
+            }
+            .explanation-box {
+                max-width: 300px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .explanation-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="url-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-link text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Input Text</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="encode-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-lock"></i> Encode</button>
+                                <button id="decode-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-unlock"></i> Decode</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                        <textarea id="url-input" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20 resize-none" placeholder="Enter text or URL to encode/decode..."></textarea>
+                    </div>
+
+                    <div class="explanation-box">
+                        <h3>How to Use</h3>
+                        <p>Enter text or a URL to encode (e.g., <code>Hello World!</code> to <code>Hello%20World%21</code>) or decode (e.g., <code>Hello%20World%21</code> to <code>Hello World!</code>). Click "Encode" or "Decode" to process, then "Copy" to save.</p>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Output</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="fullscreen-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand"></i> Fullscreen</button>
+                                <button id="copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <div id="url-output" class="relative w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto url-output">
+                            <div class="fullscreen-buttons hidden">
+                                <button id="fullscreen-toggle-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress"></i> Exit Fullscreen</button>
+                                <button id="fullscreen-copy-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                            </div>
+                            <div id="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlInput = document.getElementById('url-input');
+            const encodeBtn = document.getElementById('encode-btn');
+            const decodeBtn = document.getElementById('decode-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const outputContent = document.getElementById('output-content');
+            const urlOutput = document.getElementById('url-output');
+            const header = document.querySelector('header');
+            const inputSection = document.querySelector('#url-tool > div:first-child');
+            const footer = document.querySelector('footer');
+            const fullscreenButtons = document.querySelector('.fullscreen-buttons');
+            const fullscreenToggleBtn = document.getElementById('fullscreen-toggle-btn');
+            const fullscreenCopyBtn = document.getElementById('fullscreen-copy-btn');
+
+            let outputText = ''; // Store output for copying
+            let isFullscreen = false;
+
+            // Function to encode URL
+            function encodeURL() {
+                try {
+                    outputText = encodeURIComponent(urlInput.value);
+                    outputContent.innerHTML = `<div class="success">${outputText}</div>`;
+                    copyBtn.classList.remove('disabled');
+                    fullscreenBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Encoding Error: ${e.message}</div>`;
+                    copyBtn.classList.add('disabled');
+                    fullscreenBtn.classList.add('disabled');
+                    fullscreenCopyBtn.classList.add('disabled');
+                }
+            }
+
+            // Function to decode URL
+            function decodeURL() {
+                try {
+                    outputText = decodeURIComponent(urlInput.value);
+                    outputContent.innerHTML = `<div class="success">${outputText}</div>`;
+                    copyBtn.classList.remove('disabled');
+                    fullscreenBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Decoding Error: ${e.message}</div>`;
+                    copyBtn.classList.add('disabled');
+                    fullscreenBtn.classList.add('disabled');
+                    fullscreenCopyBtn.classList.add('disabled');
+                }
+            }
+
+            // Function to clear input and output
+            function clear() {
+                urlInput.value = '';
+                outputContent.innerHTML = '';
+                copyBtn.classList.add('disabled');
+                fullscreenBtn.classList.add('disabled');
+                fullscreenCopyBtn.classList.add('disabled');
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+            }
+
+            // Function to copy output to clipboard
+            function copyOutput() {
+                navigator.clipboard.writeText(outputText).then(() => {
+                    alert('Output copied to clipboard!');
+                }).catch(() => {
+                    alert('Failed to copy output to clipboard.');
+                });
+            }
+
+            // Function to toggle fullscreen mode
+            function toggleFullscreen() {
+                isFullscreen = !isFullscreen;
+                urlOutput.classList.toggle('fullscreen', isFullscreen);
+                header.classList.toggle('fullscreen-hidden', isFullscreen);
+                inputSection.classList.toggle('fullscreen-hidden', isFullscreen);
+                footer.classList.toggle('fullscreen-hidden', isFullscreen);
+                fullscreenButtons.classList.toggle('hidden', !isFullscreen);
+                fullscreenBtn.classList.toggle('disabled', isFullscreen);
+                copyBtn.classList.toggle('disabled', isFullscreen);
+            }
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Keyboard Navigation
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        element.click();
+                    }
+                });
+            });
+
+            // Event listeners
+            encodeBtn.addEventListener('click', encodeURL);
+            decodeBtn.addEventListener('click', decodeURL);
+            clearBtn.addEventListener('click', clear);
+            copyBtn.addEventListener('click', copyOutput);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+            fullscreenCopyBtn.addEventListener('click', copyOutput);
+        });
+    </script>
+</body>
+</html>

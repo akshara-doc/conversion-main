@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SQ7K71TX9N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-SQ7K71TX9N');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to format XML data for better readability and debugging. This guide covers best practices, tools, and examples for XML formatting.">
+    <meta name="keywords" content="XML formatting, XML tools, XML best practices, XML examples, XML validator, XML formatter">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="XML Data: A Complete Guide for Developers">
+    <meta property="og:description" content="Learn how to format XML data for better readability and debugging. This guide covers best practices, tools, and examples for XML formatting.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/Blogs/xmlblog.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-adsense-account" content="ca-pub-5011292240027163">
+    <meta name="google-site-verification" content="f47bb98d5514e418" />
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "XML Data: A Complete Guide for Developers",
+      "description": "Learn how to format XML data for better readability and debugging. This guide covers best practices, tools, and examples for XML formatting.",
+      "author": {
+        "@type": "Person",
+        "name": "Online Formatting Tools"
+      },
+      "datePublished": "2023-10-15",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Online Formatting Tools",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.yourwebsite.com/logo.png"
+        }
+      }
+    }
+    </script>
+
+    <title>XML Data: A Complete Guide for Developers</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Enhanced General Styles */
+        :root {
+            --primary-color: #2575fc;
+            --secondary-color: #6a11cb;
+            --background-color: #f0f2f5;
+            --text-color: #333;
+            --header-text-color: #4a90e2; /* Specific text color for header */
+            --header-bg: #ffffff; /* White background for header */
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --background-color: #1e1e1e;
+            --text-color: #f8f9fa;
+            --header-bg: #ffffff; /* Keep white background in dark mode */
+            --card-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.4;
+        }
+
+        /* Smaller Header with White Background and #4a90e2 Text */
+        header {
+            background: var(--header-bg);
+            color: var(--header-text-color);
+            padding: 10px 0;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px; /* Moves text inwards */
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--header-text-color);
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: var(--header-text-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: var(--header-text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .blog-link {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .blog-link:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--header-text-color);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* Smaller Main Content */
+        main {
+            padding: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .ad-unit {
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .blog-post {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 15px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .blog-post:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .blog-post h2 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .blog-post h3 {
+            margin: 15px 0 8px;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .blog-post p {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blog-post ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .blog-post ul li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blog-post a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .blog-post a:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Code Block Styling */
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        [data-theme="dark"] pre {
+            background-color: #2d2d2d;
+            color: #f8f9fa;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #d63384;
+        }
+
+        [data-theme="dark"] code {
+            color: #ff75b5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .header-left, .header-right {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .header-right {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .blog-post {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            .logo i {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+
+            .blog-post h2 {
+                font-size: 1.1rem;
+            }
+
+            .blog-post h3 {
+                font-size: 1rem;
+            }
+
+            .blog-post p {
+                font-size: 0.8rem;
+            }
+
+            .blog-post ul li {
+                font-size: 0.8rem;
+            }
+
+            .blog-post a {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+            }
+
+            pre {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-animation {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-animation"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <a href="/" class="logo">
+                    <i class="fas fa-code"></i>
+                    <h1>Online Formatting Tools</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <nav>
+                    <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="/blog.html" class="blog-link"><i class="fas fa-blog"></i> Blog</a>
+                </nav>
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Blog Post Content -->
+        <div class="blog-post">
+            <h2>The Ultimate Guide to XML Formatting: Best Practices and Tools</h2>
+            <p>XML (eXtensible Markup Language) is a widely-used format for storing and transporting data. Properly formatting XML is crucial for readability and interoperability. In this guide, we’ll explore the best practices and tools for XML formatting.</p>
+
+            <div class="ad-unit">
+                <ins class="adsbygoogle"
+                    style="display:block"
+                    data-ad-client="ca-pub-5011292240027163"
+                    data-ad-slot="1234567890"
+                    data-ad-format="auto"
+                    data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <h3>What is XML?</h3>
+            <p>XML is a markup language that defines a set of rules for encoding documents in a format that is both human-readable and machine-readable. It is often used for representing structured data and is widely used in web services, configuration files, and document storage.</p>
+            <p>Here’s a simple example of XML:</p>
+            <pre><code><person>
+  <name>John Doe</name>
+  <age>30</age>
+  <isEmployed>true</isEmployed>
+  <skills>
+    <skill>JavaScript</skill>
+    <skill>Python</skill>
+    <skill>SQL</skill>
+  </skills>
+  <address>
+    <city>New York</city>
+    <country>USA</country>
+  </address>
+</person></code></pre>
+
+            <h3>Why is XML Important?</h3>
+            <p>XML is important for several reasons:</p>
+            <ul>
+                <li><strong>Interoperability</strong>: XML can be used across different platforms and languages, making it a universal format for data exchange.</li>
+                <li><strong>Extensibility</strong>: XML allows you to define your own tags, making it highly flexible for various use cases.</li>
+                <li><strong>Human-Readable</strong>: XML is designed to be both human-readable and machine-readable, making it easier to debug and maintain.</li>
+            </ul>
+
+            <div class="ad-unit">
+                <ins class="adsbygoogle"
+                    style="display:block"
+                    data-ad-client="ca-pub-5011292240027163"
+                    data-ad-slot="1234567890"
+                    data-ad-format="auto"
+                    data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <h3>Best Practices for XML Formatting</h3>
+            <p>To ensure your XML data is clean and readable, follow these best practices:</p>
+            <ul>
+                <li><strong>Use Proper Indentation</strong>: Indentation makes XML easier to read. Use spaces or tabs to structure your data hierarchically.</li>
+                <li><strong>Use Meaningful Tag Names</strong>: Choose descriptive tag names that clearly represent the data they contain.</li>
+                <li><strong>Validate Your XML</strong>: Use XML validators to ensure your XML is well-formed and adheres to any schema definitions.</li>
+                <li><strong>Keep It Simple</strong>: Avoid unnecessary complexity. Use attributes and elements appropriately to keep the structure clear and concise.</li>
+            </ul>
+
+            <h3>Tools for XML Formatting</h3>
+            <p>Here are some popular tools for formatting and validating XML:</p>
+            <ul>
+                <li><strong>Online XML Formatter</strong>: Use our <a href="/DeveloperTools/xmlformatter.html">XML Formatter</a> to format and beautify your XML data.</li>
+                <li><strong>XML Notepad</strong>: A free tool from Microsoft for editing and viewing XML files.</li>
+                <li><strong>Notepad++</strong>: A popular text editor with XML formatting plugins.</li>
+            </ul>
+
+            <h3>Conclusion</h3>
+            <p>XML is a powerful and versatile format that plays a crucial role in data exchange and storage. By following best practices and using the right tools, you can ensure your XML data is clean, readable, and easy to work with. Whether you're working with web services, configuration files, or document storage, mastering XML formatting is a valuable skill for any developer.</p>
+            <p>For more tips and tools on XML formatting, check out our <a href="/DeveloperTools/xmlformatter.html">XML Formatter</a> and start creating perfectly formatted XML today!</p>
+            <p><a href="/blog.html"><i class="fas fa-arrow-left"></i> Back to Blog</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Remove loading animation after page load
+        window.addEventListener('load', function() {
+            document.querySelector('.loading-animation').style.display = 'none';
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

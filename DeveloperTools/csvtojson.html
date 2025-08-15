@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online CSV to JSON Converter tool. Instantly convert CSV files or text to JSON with our easy-to-use tool. Features include file upload, drag-and-drop, manual data input, and JSON formatting.">
+    <meta name="keywords" content="CSV to JSON, CSV converter, JSON converter, CSV tool, online CSV tool, JSON formatter, tabular data to JSON, free CSV tools">
+    <meta name="author" content="Online Formatting Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Free Online CSV to JSON Converter Tool | CSV Tools">
+    <meta property="og:description" content="Convert CSV files or text to JSON instantly with our free online tool. Supports file upload, drag-and-drop, and manual data input.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlineformattertool.store/csv-to-json.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online CSV to JSON Converter Tool">
+    <meta name="twitter:description" content="Convert CSV files or text to JSON instantly with our free online tool.">
+
+    <title>Free Online CSV to JSON Converter Tool | Best CSV to JSON Converter</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CSV to JSON Converter",
+      "description": "Free online tool to convert CSV files or text to JSON",
+      "url": "https://onlineformattertool.store/csv-to-json.html",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5011292240027163" crossorigin="anonymous"></script>
+
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6; /* Vibrant blue */
+            --secondary-color: #10b981; /* Green accent */
+            --accent-color: #f43f5e; /* Soft red */
+            --success-color: #22c55e; /* Success green */
+            --background-color: #f9fafb; /* Light neutral */
+            --text-color: #374151; /* Dark gray */
+            --header-bg: #ffffff; /* White */
+            --header-text: #1f2937; /* Darker gray */
+            --border-color: #e5e7eb; /* Light gray */
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #60a5fa; /* Lighter blue */
+            --secondary-color: #34d399; /* Lighter green */
+            --accent-color: #fb7185; /* Lighter red */
+            --success-color: #34d399; /* Lighter green */
+            --background-color: #1f2937; /* Dark gray */
+            --text-color: #e5e7eb; /* Light gray */
+            --header-bg: #111827; /* Darker gray */
+            --header-text: #e5e7eb; /* Light gray */
+            --border-color: #4b5563; /* Darker gray */
+            --card-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Full-page layout */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Hover Effects */
+        .nav-link, .blog-link, button {
+            transition: var(--transition);
+        }
+        .nav-link:hover, .blog-link:hover, button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Accessibility */
+        :focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* JSON Output Styling */
+        .json-node {
+            margin-left: 20px;
+            padding: 0;
+            list-style: none;
+            border-left: 1px dashed rgba(74, 144, 226, 0.2);
+        }
+
+        .json-key {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .json-value {
+            color: var(--secondary-color);
+        }
+
+        .json-string { color: #22c55e; }
+        .json-number { color: #f59e0b; }
+        .json-boolean { color: #6366f1; }
+        .json-null { color: #ef4444; }
+
+        .json-toggle {
+            cursor: pointer;
+            color: var(--primary-color);
+            margin-right: 6px;
+            width: 14px;
+            height: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .json-toggle::before {
+            content: "▶";
+            font-size: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .json-toggle.expanded::before {
+            transform: rotate(90deg);
+        }
+
+        /* Error and Success */
+        .error {
+            color: var(--accent-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .success {
+            color: var(--success-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--success-color);
+        }
+
+        /* Textarea and Output */
+        textarea, .json-output {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] textarea, [data-theme="dark"] .json-output {
+            background: #2d3748;
+            color: #f8f9fa;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            position: relative;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .upload-area p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        #fileInput {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-message {
+            color: var(--success-color);
+            font-weight: 500;
+            margin-left: 10px;
+            display: none;
+        }
+
+        .file-name {
+            color: var(--success-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            word-break: break-all;
+        }
+
+        /* Stretch input/output to fill available space */
+        #csv-tool {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .tool-section {
+            flex: 1;
+        }
+
+        #csv-input, #json-output {
+            height: 100% !important;
+            min-height: 600px;
+        }
+
+        /* Full-screen output styling */
+        #json-output.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2000;
+            height: 100vh !important;
+            min-height: 100vh;
+            border: none;
+            border-radius: 0;
+            padding: 1rem;
+            margin: 0;
+            background: var(--background-color);
+        }
+
+        /* Hide other elements when fullscreen */
+        .fullscreen-hidden {
+            display: none;
+        }
+
+        /* Header buttons styling */
+        .header-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Fullscreen buttons styling */
+        #json-output.fullscreen .fullscreen-buttons {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (min-width: 1024px) {
+            #csv-tool {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="content-wrapper">
+            <header>
+                <div class="header-content mx-auto px-6 py-4 flex justify-between items-center">
+                    <a href="/" class="logo flex items-center gap-3" aria-label="Online Formatting Tools Home">
+                        <i class="fas fa-code text-3xl text-[var(--primary-color)]"></i>
+                        <h1 class="text-2xl font-semibold text-[var(--header-text)]">Online Formatting Tools</h1>
+                    </a>
+                    <nav class="flex items-center gap-6">
+                        <a href="/" class="nav-link text-[var(--header-text)] text-base font-medium px-3 py-2 rounded-lg hover:bg-[var(--primary-color)]/10" aria-label="Home"><i class="fas fa-home mr-1"></i> Home</a>
+                        <a href="/blog.html" class="blog-link bg-[var(--primary-color)] text-white px-4 py-2 rounded-full font-semibold shadow-md hover:bg-[var(--secondary-color)]" aria-label="Blog"><i class="fas fa-blog mr-1"></i> Blog</a>
+                        <button class="theme-toggle text-[var(--header-text)] text-xl hover:text-[var(--accent-color)]" id="theme-toggle" aria-label="Toggle Theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="flex-1 w-full">
+                <div id="csv-tool" class="fade-in">
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-file-csv text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">Input CSV Data</h2>
+                                <span id="uploadMessage" class="upload-message">File uploaded!</span>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="convert-btn" class="bg-[var(--primary-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-[var(--secondary-color)] flex items-center gap-1"><i class="fas fa-exchange-alt"></i> Convert to JSON</button>
+                                <button id="clear-btn" class="bg-[var(--accent-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-red-600 flex items-center gap-1"><i class="fas fa-trash-alt"></i> Clear</button>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-file-csv"></i>
+                            <p id="uploadText">Click to upload CSV file or drag and drop</p>
+                            <p><small>Supports .csv files</small></p>
+                            <span id="fileName" class="file-name" style="display: none;"></span>
+                            <input type="file" id="fileInput" accept=".csv">
+                        </div>
+                        <textarea id="csv-input" class="w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)]/20 resize-none" placeholder="Paste CSV data (e.g., Key,Name,Age\nuser1,John,30)"></textarea>
+                    </div>
+
+                    <div class="tool-section flex flex-col gap-4">
+                        <div class="section-header flex items-center justify-between text-xl font-semibold text-[var(--text-color)]">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-code text-[var(--primary-color)]"></i>
+                                <h2 class="m-0">JSON Output</h2>
+                            </div>
+                            <div class="header-buttons">
+                                <button id="expand-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="collapse-all-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand"></i> Fullscreen</button>
+                                <button id="copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                                <button id="download-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                        <div id="json-output" class="relative w-full p-3 border-2 border-[var(--border-color)] rounded-lg bg-gray-50 overflow-auto json-output">
+                            <div class="fullscreen-buttons hidden">
+                                <button id="fullscreen-expand-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-expand-alt"></i> Expand</button>
+                                <button id="fullscreen-collapse-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress-alt"></i> Collapse</button>
+                                <button id="fullscreen-toggle-btn" class="bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-compress"></i> Exit Fullscreen</button>
+                                <button id="fullscreen-copy-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-copy"></i> Copy</button>
+                                <button id="fullscreen-download-btn" class="disabled bg-[var(--success-color)] text-white px-3 py-1 rounded-md text-sm hover:bg-green-600 flex items-center gap-1"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                            <div id="output-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer-ad w-full px-4 py-2">
+            <div class="ad-unit bg-[var(--header-bg)] rounded-xl p-2 shadow-md">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-5011292240027163"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"
+                     loading="lazy"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <!-- Hidden Advertisement Links -->
+            <div class="hidden-links hidden">
+                <a href="https://ptakeemsaifegro.net/4/9066913" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060213" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9060288" target="_blank" rel="noopener noreferrer"></a>
+                <a href="https://ptakeemsaifegro.net/4/9064436" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', function () {
+            const csvInput = document.getElementById('csv-input');
+            const fileInput = document.getElementById('fileInput');
+            const uploadArea = document.getElementById('uploadArea');
+            const uploadMessage = document.getElementById('uploadMessage');
+            const uploadText = document.getElementById('uploadText');
+            const fileNameSpan = document.getElementById('fileName');
+            const convertBtn = document.getElementById('convert-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const copyBtn = document.getElementById('copy-btn');
+            const downloadBtn = document.getElementById('download-btn');
+            const expandAllBtn = document.getElementById('expand-all-btn');
+            const collapseAllBtn = document.getElementById('collapse-all-btn');
+            const fullscreenBtn = document.getElementById('fullscreen-btn');
+            const outputContent = document.getElementById('output-content');
+            const jsonOutput = document.getElementById('json-output');
+            const header = document.querySelector('header');
+            const inputSection = document.querySelector('#csv-tool > div:first-child');
+            const footer = document.querySelector('footer');
+            const fullscreenButtons = document.querySelector('.fullscreen-buttons');
+            const fullscreenExpandBtn = document.getElementById('fullscreen-expand-btn');
+            const fullscreenCollapseBtn = document.getElementById('fullscreen-collapse-btn');
+            const fullscreenToggleBtn = document.getElementById('fullscreen-toggle-btn');
+            const fullscreenCopyBtn = document.getElementById('fullscreen-copy-btn');
+            const fullscreenDownloadBtn = document.getElementById('fullscreen-download-btn');
+
+            let csvData = null;
+            let fileName = '';
+            let formattedJSON = '';
+            let isFullscreen = false;
+
+            // Trigger file input click when uploadArea is clicked
+            uploadArea.addEventListener('click', function (e) {
+                if (e.target !== fileInput) {
+                    fileInput.click();
+                }
+            });
+
+            // Function to update upload area with file name
+            function updateUploadArea(name) {
+                fileName = name;
+                uploadText.style.display = 'none';
+                fileNameSpan.textContent = `Uploaded: ${name}`;
+                fileNameSpan.style.display = 'block';
+                uploadMessage.style.display = 'inline';
+            }
+
+            // Function to reset upload area
+            function resetUploadArea() {
+                fileName = '';
+                uploadText.style.display = 'block';
+                fileNameSpan.textContent = '';
+                fileNameSpan.style.display = 'none';
+                uploadMessage.style.display = 'none';
+            }
+
+            // Function to parse CSV data with first column as key
+            function parseCSV(data, isFile = false) {
+                return new Promise((resolve, reject) => {
+                    Papa.parse(data, {
+                        skipEmptyLines: true,
+                        delimiter: '', // Auto-detect delimiter
+                        complete: (result) => {
+                            if (result.errors.length > 0) {
+                                reject(new Error('CSV parsing error: ' + result.errors.map(e => e.message).join('; ')));
+                            } else if (!result.data || result.data.length <= 1) {
+                                reject(new Error('No valid data found in CSV'));
+                            } else {
+                                // Process data to use first column as key
+                                const rows = result.data;
+                                const headers = rows[0].slice(1); // Use first row as headers for remaining columns
+                                const jsonData = {};
+
+                                // Iterate over rows (excluding header row)
+                                for (let i = 1; i < rows.length; i++) {
+                                    const row = rows[i];
+                                    if (row.length < 1) continue; // Skip empty rows
+                                    const key = row[0]; // First column is the key
+                                    if (!key) continue; // Skip if key is empty
+                                    const obj = {};
+                                    headers.forEach((header, index) => {
+                                        let value = row[index + 1] || '';
+                                        value = value === '' ? null : String(value);
+                                        obj[header] = value;
+                                    });
+                                    jsonData[key] = obj;
+                                }
+                                resolve(jsonData);
+                            }
+                        },
+                        error: (error) => {
+                            reject(new Error('Parsing failed: ' + error.message));
+                        },
+                        ...(isFile ? { encoding: 'utf-8' } : {})
+                    });
+                });
+            }
+
+            // Function to convert CSV to JSON
+            async function convertToJSON() {
+                try {
+                    let jsonData = {};
+                    if (csvInput.value.trim() && !csvData) {
+                        // Process pasted CSV text if no file is uploaded
+                        jsonData = await parseCSV(csvInput.value);
+                    } else if (csvData) {
+                        // Process uploaded CSV file
+                        jsonData = await parseCSV(csvData, true);
+                    } else {
+                        outputContent.innerHTML = '<div class="error">Please upload a CSV file or paste CSV data</div>';
+                        return;
+                    }
+
+                    formattedJSON = JSON.stringify(jsonData, null, 4);
+                    outputContent.innerHTML = '';
+                    renderJSON(jsonData, outputContent);
+                    expandAllBtn.classList.remove('disabled');
+                    collapseAllBtn.classList.remove('disabled');
+                    fullscreenBtn.classList.remove('disabled');
+                    copyBtn.classList.remove('disabled');
+                    downloadBtn.classList.remove('disabled');
+                    fullscreenExpandBtn.classList.remove('disabled');
+                    fullscreenCollapseBtn.classList.remove('disabled');
+                    fullscreenCopyBtn.classList.remove('disabled');
+                    fullscreenDownloadBtn.classList.remove('disabled');
+                } catch (e) {
+                    outputContent.innerHTML = `<div class="error">Error: ${e.message}</div>`;
+                }
+            }
+
+            // Function to render JSON with toggles
+            function renderJSON(data, parentElement) {
+                if (typeof data === 'object' && data !== null) {
+                    const ul = document.createElement('ul');
+                    ul.classList.add('json-node');
+                    if (Array.isArray(data)) {
+                        data.forEach((item, index) => {
+                            const li = document.createElement('li');
+                            const toggle = document.createElement('span');
+                            toggle.classList.add('json-toggle');
+                            toggle.addEventListener('click', function () {
+                                toggle.classList.toggle('expanded');
+                                const childUl = li.querySelector('ul');
+                                if (childUl) childUl.style.display = toggle.classList.contains('expanded') ? 'block' : 'none';
+                            });
+                            li.appendChild(toggle);
+                            const keySpan = document.createElement('span');
+                            keySpan.classList.add('json-key');
+                            keySpan.textContent = `[${index}]: `;
+                            li.appendChild(keySpan);
+                            if (typeof item === 'object' && item !== null) {
+                                const childUl = document.createElement('ul');
+                                childUl.classList.add('json-node');
+                                childUl.style.display = 'none';
+                                li.appendChild(childUl);
+                                renderJSON(item, childUl);
+                            } else {
+                                const valueSpan = document.createElement('span');
+                                valueSpan.classList.add('json-value');
+                                if (typeof item === 'string') valueSpan.classList.add('json-string');
+                                else if (typeof item === 'number') valueSpan.classList.add('json-number');
+                                else if (typeof item === 'boolean') valueSpan.classList.add('json-boolean');
+                                else if (item === null) valueSpan.classList.add('json-null');
+                                valueSpan.textContent = JSON.stringify(item);
+                                li.appendChild(valueSpan);
+                            }
+                            ul.appendChild(li);
+                        });
+                    } else {
+                        for (const key in data) {
+                            const li = document.createElement('li');
+                            const toggle = document.createElement('span');
+                            toggle.classList.add('json-toggle');
+                            toggle.addEventListener('click', function () {
+                                toggle.classList.toggle('expanded');
+                                const childUl = li.querySelector('ul');
+                                if (childUl) childUl.style.display = toggle.classList.contains('expanded') ? 'block' : 'none';
+                            });
+                            li.appendChild(toggle);
+                            const keySpan = document.createElement('span');
+                            keySpan.classList.add('json-key');
+                            keySpan.textContent = key + ': ';
+                            li.appendChild(keySpan);
+                            if (typeof data[key] === 'object' && data[key] !== null) {
+                                const childUl = document.createElement('ul');
+                                childUl.classList.add('json-node');
+                                childUl.style.display = 'none';
+                                li.appendChild(childUl);
+                                renderJSON(data[key], childUl);
+                            } else {
+                                const valueSpan = document.createElement('span');
+                                valueSpan.classList.add('json-value');
+                                if (typeof data[key] === 'string') valueSpan.classList.add('json-string');
+                                else if (typeof data[key] === 'number') valueSpan.classList.add('json-number');
+                                else if (typeof data[key] === 'boolean') valueSpan.classList.add('json-boolean');
+                                else if (data[key] === null) valueSpan.classList.add('json-null');
+                                valueSpan.textContent = JSON.stringify(data[key]);
+                                li.appendChild(valueSpan);
+                            }
+                            ul.appendChild(li);
+                        }
+                    }
+                    parentElement.appendChild(ul);
+                }
+            }
+
+            // Function to clear input and output
+            function clear() {
+                csvInput.value = '';
+                fileInput.value = '';
+                csvData = null;
+                resetUploadArea();
+                outputContent.innerHTML = '';
+                expandAllBtn.classList.add('disabled');
+                collapseAllBtn.classList.add('disabled');
+                fullscreenBtn.classList.add('disabled');
+                copyBtn.classList.add('disabled');
+                downloadBtn.classList.add('disabled');
+                fullscreenExpandBtn.classList.add('disabled');
+                fullscreenCollapseBtn.classList.add('disabled');
+                fullscreenCopyBtn.classList.add('disabled');
+                fullscreenDownloadBtn.classList.add('disabled');
+                if (isFullscreen) {
+                    toggleFullscreen();
+                }
+            }
+
+            // Function to expand all nodes
+            function expandAll() {
+                const toggles = document.querySelectorAll('.json-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.add('expanded');
+                    const childUl = toggle.parentElement.querySelector('ul');
+                    if (childUl) childUl.style.display = 'block';
+                });
+            }
+
+            // Function to collapse all nodes
+            function collapseAll() {
+                const toggles = document.querySelectorAll('.json-toggle');
+                toggles.forEach(toggle => {
+                    toggle.classList.remove('expanded');
+                    const childUl = toggle.parentElement.querySelector('ul');
+                    if (childUl) childUl.style.display = 'none';
+                });
+            }
+
+            // Function to toggle fullscreen mode
+            function toggleFullscreen() {
+                isFullscreen = !isFullscreen;
+                jsonOutput.classList.toggle('fullscreen', isFullscreen);
+                header.classList.toggle('fullscreen-hidden', isFullscreen);
+                inputSection.classList.toggle('fullscreen-hidden', isFullscreen);
+                footer.classList.toggle('fullscreen-hidden', isFullscreen);
+                fullscreenButtons.classList.toggle('hidden', !isFullscreen);
+                fullscreenBtn.classList.toggle('disabled', isFullscreen);
+                expandAllBtn.classList.toggle('disabled', isFullscreen);
+                collapseAllBtn.classList.toggle('disabled', isFullscreen);
+                copyBtn.classList.toggle('disabled', isFullscreen);
+                downloadBtn.classList.toggle('disabled', isFullscreen);
+            }
+
+            // Function to copy JSON
+            function copyJSON() {
+                navigator.clipboard.writeText(formattedJSON).then(() => {
+                    alert('JSON copied to clipboard!');
+                }).catch(() => {
+                    alert('Failed to copy JSON to clipboard.');
+                });
+            }
+
+            // Function to download JSON
+            function downloadJSON() {
+                if (!formattedJSON) {
+                    alert('No JSON to download');
+                    return;
+                }
+                const blob = new Blob([formattedJSON], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = (fileName || 'data').replace(/\.[^/.]+$/, '') + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // File upload handling
+            fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                updateUploadArea(file.name);
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        csvData = e.target.result;
+                    } catch (error) {
+                        resetUploadArea();
+                        outputContent.innerHTML = `<div class="error">Error reading CSV file: ${error.message}</div>`;
+                    }
+                };
+                reader.onerror = function () {
+                    resetUploadArea();
+                    outputContent.innerHTML = '<div class="error">Error reading file</div>';
+                };
+                reader.readAsText(file);
+            });
+
+            // Drag and drop handling
+            uploadArea.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--primary-color)';
+                uploadArea.style.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+            });
+
+            uploadArea.addEventListener('dragleave', function () {
+                uploadArea.style.borderColor = 'var(--border-color)';
+                uploadArea.style.backgroundColor = '';
+            });
+
+            uploadArea.addEventListener('drop', function (e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--border-color)';
+                uploadArea.style.backgroundColor = '';
+                const file = e.dataTransfer.files[0];
+                if (!file) return;
+                updateUploadArea(file.name);
+                fileInput.files = e.dataTransfer.files;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        csvData = e.target.result;
+                    } catch (error) {
+                        resetUploadArea();
+                        outputContent.innerHTML = `<div class="error">Error reading CSV file: ${error.message}</div>`;
+                    }
+                };
+                reader.onerror = function () {
+                    resetUploadArea();
+                    outputContent.innerHTML = '<div class="error">Error reading file</div>';
+                };
+                reader.readAsText(file);
+            });
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                }
+            });
+
+            // Fade-in Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Keyboard Navigation
+            document.querySelectorAll('a, button').forEach(element => {
+                element.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        element.click();
+                    }
+                });
+            });
+
+            // Event listeners
+            convertBtn.addEventListener('click', convertToJSON);
+            clearBtn.addEventListener('click', clear);
+            expandAllBtn.addEventListener('click', expandAll);
+            collapseAllBtn.addEventListener('click', collapseAll);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            copyBtn.addEventListener('click', copyJSON);
+            downloadBtn.addEventListener('click', downloadJSON);
+            fullscreenExpandBtn.addEventListener('click', expandAll);
+            fullscreenCollapseBtn.addEventListener('click', collapseAll);
+            fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+            fullscreenCopyBtn.addEventListener('click', copyJSON);
+            fullscreenDownloadBtn.addEventListener('click', downloadJSON);
+        });
+    </script>
+</body>
+</html>
